@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BARSS: The Full Picture - External Briefing</title>
+<style>
+/* BARSS Brattle Report - External Briefing */
+:root {
+    --navy: #1a2744;
+    --gold: #d4a017;
+    --cream: #faf8f0;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --red-flag: #dc2626;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #fff;
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* Cover Page */
+.cover {
+    background: var(--navy);
+    color: #fff;
+    padding: 80px 60px 60px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    page-break-after: always;
+}
+.cover h1 {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+    color: #fff;
+}
+.cover .subtitle {
+    font-size: 22px;
+    color: var(--gold);
+    margin-bottom: 40px;
+    font-style: italic;
+}
+.cover .meta {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 20px;
+}
+
+/* Stat Cards */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 30px 0;
+}
+.stat-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(212,160,23,0.3);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+.stat-card .number {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+}
+.stat-card .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+}
+
+/* Classification Badge */
+.badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 6px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-bottom: 20px;
+}
+
+/* Main Content */
+.content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 60px;
+}
+
+/* Part Dividers */
+h2 {
+    font-size: 28px;
+    color: var(--navy);
+    border-bottom: 3px solid var(--gold);
+    padding-bottom: 8px;
+    margin: 50px 0 20px;
+    page-break-before: always;
+}
+h2:first-of-type { page-break-before: auto; }
+
+h3 {
+    font-size: 20px;
+    color: var(--navy);
+    margin: 30px 0 12px;
+    border-left: 4px solid var(--gold);
+    padding-left: 12px;
+}
+
+h4 {
+    font-size: 16px;
+    color: var(--navy);
+    margin: 20px 0 8px;
+    font-weight: 600;
+}
+
+p { margin: 0 0 14px; }
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 13px;
+}
+th {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+}
+tr:nth-child(even) td {
+    background: var(--cream);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+/* Entity Links */
+.entity-link {
+    color: var(--navy);
+    font-weight: 600;
+    border-bottom: 1px dotted var(--gold);
+    cursor: help;
+}
+
+/* Blockquotes */
+blockquote {
+    border-left: 4px solid var(--gold);
+    padding: 12px 20px;
+    margin: 16px 0;
+    background: var(--cream);
+    font-style: italic;
+    color: #4a5568;
+}
+
+/* Lists */
+ul, ol { margin: 8px 0 16px 24px; }
+li { margin-bottom: 6px; }
+
+/* Strong emphasis */
+strong { color: var(--navy); }
+
+/* Red flag markers */
+code {
+    background: #fef3c7;
+    color: var(--navy);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+/* Footer */
+.footer {
+    margin-top: 60px;
+    padding: 30px 60px;
+    border-top: 2px solid var(--navy);
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Print */
+@media print {
+    .cover { min-height: auto; padding: 60px 40px; }
+    .content { padding: 20px 40px; }
+    h2 { page-break-before: always; }
+    table { page-break-inside: avoid; }
+    .stat-grid { grid-template-columns: repeat(4, 1fr); }
+}
+</style>
+</head>
+<body>
+
+    <div class="cover">
+        <div class="badge">BARSS Research Portfolio</div>
+        <h1>BARSS: The Full Picture</h1>
+        <div class="subtitle">23 Cases. $8-12 Trillion. 850+ Named Perpetrators. One Constant.</div>
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <span class="number">23</span>
+                <span class="label">Documented Cases</span>
+            </div>
+            <div class="stat-card">
+                <span class="number">$8-12T</span>
+                <span class="label">Total Damages</span>
+            </div>
+            <div class="stat-card">
+                <span class="number">0.80</span>
+                <span class="label">Theta Constant</span>
+            </div>
+            <div class="stat-card">
+                <span class="number">850+</span>
+                <span class="label">Named Perpetrators</span>
+            </div>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <span class="number">200</span>
+                <span class="label">Years Covered</span>
+            </div>
+            <div class="stat-card">
+                <span class="number">4</span>
+                <span class="label">Continents</span>
+            </div>
+            <div class="stat-card">
+                <span class="number">0.40</span>
+                <span class="label">Phi (Financier Cut)</span>
+            </div>
+            <div class="stat-card">
+                <span class="number">14,993</span>
+                <span class="label">Epstein DOJ Docs</span>
+            </div>
+        </div>
+
+        <div class="meta">
+            <strong>Author:</strong> Wesley Bertil | Research Director, Reparations Finance Lab<br>
+            <strong>Date:</strong> March 01, 2026<br>
+            <strong>Contact:</strong> wbertil@barssforhaiti.com<br>
+            <strong>Classification:</strong> Strategic Briefing - Authorized Distribution Only
+        </div>
+    </div>
+    
+<div class="content">
+<h1 id="barss-the-full-picture">BARSS: The Full Picture</h1>
+<blockquote>
+<p><strong>What this document is:</strong> A comprehensive, front-facing overview of the BARSS research operation. Written for intelligent outsiders... investigators, economists, journalists, academics, anyone with the background to appreciate what's here and the skills to contribute. Reusable across contacts. Updated as the portfolio grows.</p>
+<p><strong>What this document is not:</strong> An academic paper. A pitch deck. A grant application. This is a briefing. It assumes the reader is smart, curious, and doesn't need to be convinced that financial extraction exists. It shows the math, names the names, and lets the reader decide where they fit.</p>
+</blockquote>
+<hr />
+<h2 id="part-i-what-barss-is">Part I: What BARSS Is</h2>
+<p>BARSS (Bertil's Analytics Research Sciences &amp; Sorceries) is an independent forensic research operation. No client. No retainer. No predetermined conclusion. I built it because no one else was doing what needed to be done, and I wanted to prove I could out-rigor the firms that get paid for this kind of work... Brattle Group, Cornerstone Research, the big litigation consultancies. Not by matching them. By doing what they do with more data, more precision, and without the constraints of a paying client who wants the answer to come out a certain way.</p>
+<p>The goal is legitimacy. I'm building a body of quantitative research that can stand up in court, survive academic peer review, and hold weight in policy negotiations. The immediate application is Haiti... my country of origin... but the methodology applies globally, and I've proven that across 23 cases.</p>
+<p>I am not independently wealthy. I am not funded by a foundation (yet... three grant applications pending). I do this because I believe the work is right, because I'm good at it, and because the alternative... waiting for someone with credentials to do it... means waiting forever. So I built the credentials through the work itself.</p>
+<p>Here's what that looks like.</p>
+<hr />
+<h2 id="part-ii-the-core-discovery">Part II: The Core Discovery</h2>
+<p>I built a mathematical framework called <span class="entity-link">EEDTM</span> (Elite Extraction with Differential Targeting Model) that measures how much wealth gets extracted from populations, who takes it, and how the burden falls differently on different groups.</p>
+<p>The headline finding: <strong>extraction follows predictable mathematical patterns.</strong> It doesn't matter whether the mechanism is colonial debt, convict leasing, defense contracting, subprime lending, or private prisons. The same ratios emerge. Every time.</p>
+<h3 id="the-five-constants">The Five Constants</h3>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Name</th>
+<th>Value</th>
+<th>Plain English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Θ (<span class="entity-link" title="theta-constant">Theta</span>)</strong></td>
+<td>Elite Capture Rate</td>
+<td>~0.80</td>
+<td>Elites take ~80% of extracted value. Validated across 23 cases, 200 years, 4 continents.</td>
+</tr>
+<tr>
+<td><strong>Φ (<span class="entity-link" title="phi-upstream">Phi</span>)</strong></td>
+<td>Upstream Constant</td>
+<td>~0.40</td>
+<td>The financier's cut. Banks and intermediaries who structure the extraction take ~40% off the top. From <span class="entity-link">Rothschild</span> 1825 to defense contractors 2025.</td>
+</tr>
+<tr>
+<td><strong>Γ (<span class="entity-link" title="gamma-coefficient">Gamma</span>)</strong></td>
+<td>Differential Targeting</td>
+<td>Variable</td>
+<td>How much harder extraction hits one group vs. another. Haiti <span class="entity-link" title="1825-Indemnity">1825</span>: ~6,500x. Subprime lending: 3.2x. Defense spending by class: ~3.0x.</td>
+</tr>
+<tr>
+<td><strong>τ (Tau)</strong></td>
+<td>Debt Burden Ratio</td>
+<td>Variable</td>
+<td>Extraction as share of victim's GDP. Haiti: 55.6% of GDP went to debt service.</td>
+</tr>
+<tr>
+<td><strong>DCR</strong></td>
+<td>Destruction-Capture Ratio</td>
+<td>Variable</td>
+<td>How much value gets destroyed vs. captured. <span class="entity-link" title="Tulsa-1921">Tulsa 1921</span>: ∞ (value annihilated, not transferred).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-dual-theta-regime">The Dual Theta Regime</h3>
+<p>This was the first major discovery. Extraction operates in two modes:</p>
+<table>
+<thead>
+<tr>
+<th>Regime</th>
+<th>Theta</th>
+<th>How It Works</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Direct (Θd)</strong></td>
+<td>0.85 ± 0.07</td>
+<td>Straightforward wealth transfer. Clean. Efficient. Preferred by extractors.</td>
+<td>Colonial debt, labor exploitation, monopoly pricing</td>
+</tr>
+<tr>
+<td><strong>Crisis (Θc)</strong></td>
+<td>0.45 ± 0.15</td>
+<td>Messier. Uses emergencies to extract. More destruction, less capture.</td>
+<td>Foreclosure waves, disaster-debt, famine profiteering</td>
+</tr>
+</tbody>
+</table>
+<p>Elites prefer direct extraction. Crisis extraction is what happens when legal reforms block the direct channel... but Theta is preserved because they simply shift mechanisms. We call this the Resistance Ratchet. It explains why legal reforms often fail. Block one door, they find another. The total take stays the same.</p>
+<h3 id="the-tulsa-discovery-january-2026">The Tulsa Discovery (January 2026)</h3>
+<p>First case where DCR = ∞. In <span class="entity-link" title="Tulsa-1921">Tulsa 1921</span>, value was annihilated, not transferred. White mobs destroyed $38M-$770M in Black wealth and gained nothing from it economically. This proved that racism isn't just extraction technology... sometimes it overrides economic self-interest entirely. Extraction theory alone can't explain Tulsa. You need both the math and the pathology.</p>
+<h3 id="the-embedded-extraction-regime-march-2026">The Embedded Extraction Regime (March 2026)</h3>
+<p>Third Theta regime, discovered in the U.S. defense case. Theta = 0.28-0.35... the lowest of any case, which is precisely why it's never been blocked. When extraction is embedded in genuine utility production (national defense actually does protect people), it becomes invisible. The Inverse Theta-Durability Theorem: lower capture rate = longer duration. Defense extraction has run uninterrupted for 75+ years. Haiti's 0.86 lasted 122 years but eventually ended. The math predicts the pattern.</p>
+<hr />
+<h2 id="part-iii-the-23-cases">Part III: The 23 Cases</h2>
+<h3 id="haiti-primary-focus">Haiti (Primary Focus)</h3>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Damages</th>
+<th>Theta</th>
+<th>Key Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><span class="entity-link" title="1825-Indemnity">1825 Double Debt</span></strong></td>
+<td>$100-170B</td>
+<td>0.86</td>
+<td>France forced Haiti to pay for its own freedom. Loan structured by <span class="entity-link">Rothschild</span>-Laffitte syndicate. <span class="entity-link" title="phi-upstream">Phi</span> = 0.451 (financier's cut computed from archival data). Haiti paid until 1947.</td>
+</tr>
+<tr>
+<td><strong><span class="entity-link" title="1914-Gold-Seizure">1914 Gold Seizure</span></strong></td>
+<td>$2.1-2.8B</td>
+<td>—</td>
+<td>U.S. Marines physically removed $500K in gold from Haiti's national bank, deposited it at National City Bank (now <span class="entity-link" title="Citibank">Citigroup</span>). Armed robbery facts. <strong>Never litigated.</strong> SDNY jurisdiction. Strongest claim in the portfolio.</td>
+</tr>
+<tr>
+<td><strong><span class="entity-link" title="BAM-BAM-Syndicate">BAM BAM Oligarchs</span></strong></td>
+<td>Ongoing</td>
+<td>—</td>
+<td>Six families (Bigio, Apaid, Mevs, Brandt, Acra, Madsen) control Haiti's economy. 181 offshore records across 5 of 6 families in ICIJ data. Common law firm: Alcogal, Panama.</td>
+</tr>
+<tr>
+<td><strong>TPS Termination</strong></td>
+<td>$253-350B</td>
+<td>0.45 (crisis)</td>
+<td>U.S. terminated Temporary Protected Status for 350,000 Haitians. ICE FOIA data: 64.3% of detainees had no criminal conviction. 10-year NPV of economic destruction.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-rothschild-thread">The Rothschild Thread</h3>
+<p>This is the spine that runs through half the portfolio.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Rothschild Role</th>
+<th>Period</th>
+<th>Modern Successor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Haiti 1825</strong></td>
+<td>Syndicate member, bond structuring</td>
+<td>1825-1947</td>
+<td><span class="entity-link">Rothschild</span> &amp; Co ($3-7B exposure)</td>
+</tr>
+<tr>
+<td><strong><span class="entity-link" title="Irish-Famine">Ireland 1847</span></strong></td>
+<td>Famine-era lending, favorable terms (vs. Haiti)</td>
+<td>1847-1890s</td>
+<td><span class="entity-link">NatWest Group</span>, <span class="entity-link">NS&amp;I</span></td>
+</tr>
+<tr>
+<td><strong>Congo/<span class="entity-link" title="Leopold-II">Leopold</span></strong></td>
+<td><span class="entity-link" title="Banque Lambert">Lambert</span> banking connection</td>
+<td>1885-1960</td>
+<td>GBL (Groupe Bruxelles Lambert)</td>
+</tr>
+<tr>
+<td><strong>De Beers/Gold Fix</strong></td>
+<td>Founding investor + permanent Gold Fix chairman (85 years, 1919-2004)</td>
+<td>1887-2004</td>
+<td>~$225B intermediated</td>
+</tr>
+<tr>
+<td><strong>Slave Compensation 1833</strong></td>
+<td>Structured British taxpayer loan to compensate slaveholders</td>
+<td>1833-2015</td>
+<td>UK taxpayers paid until 2015</td>
+</tr>
+<tr>
+<td><strong>Epstein (Edmond branch)</strong></td>
+<td>$25M contract + Colom as International Adviser</td>
+<td>2000s</td>
+<td>Under investigation (France)</td>
+</tr>
+<tr>
+<td><strong>Epstein (Main branch)</strong></td>
+<td>Élie de Rothschild introduced Wexner to Epstein</td>
+<td>1980s</td>
+<td>Named under oath (Feb 2026 deposition)</td>
+</tr>
+</tbody>
+</table>
+<p>Both Rothschild branches. Independently. Connected to Epstein. And traceable back 200 years through the same extraction networks.</p>
+<h3 id="international-cases">International Cases</h3>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Damages</th>
+<th>Theta</th>
+<th>Key Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Liberia Maritime</strong></td>
+<td>$75-150B</td>
+<td>0.9987</td>
+<td>World's 2nd-largest ship registry run by a private Virginia company (<span class="entity-link" title="LISCR-LLC">LISCR LLC</span>, Cohen family). Liberia gets almost nothing.</td>
+</tr>
+<tr>
+<td><strong>Belgium-Congo</strong></td>
+<td>$177-500B</td>
+<td>0.80</td>
+<td><span class="entity-link" title="Leopold-II">Leopold II</span> → Société Générale → <span class="entity-link">UMHK</span> → Umicore. Corporate succession chain fully mapped.</td>
+</tr>
+<tr>
+<td><strong><span class="entity-link" title="Irish-Famine">Ireland Famine</span></strong></td>
+<td>GBP 10-100B+</td>
+<td>0.58-0.80</td>
+<td>Same <span class="entity-link">Rothschild</span> bank, same era as Haiti. Opposite treatment. Ireland got favorable terms. Haiti got predatory ones. The difference is race. Natural experiment for <span class="entity-link" title="gamma-coefficient">Gamma</span>.</td>
+</tr>
+<tr>
+<td><strong>Mexico (FOBAPROA)</strong></td>
+<td>$135B+</td>
+<td>—</td>
+<td>1990s banking crisis. Privatized gains, socialized losses. Classic <span class="entity-link">PGSL</span>.</td>
+</tr>
+<tr>
+<td><strong>Venezuela</strong></td>
+<td>$160-200B</td>
+<td>—</td>
+<td>Sovereign debt extraction. Early stage.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="united-states-domestic">United States Domestic</h3>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Damages</th>
+<th>Theta</th>
+<th>Key Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><span class="entity-link" title="Convict-Leasing">Convict Leasing</span></strong></td>
+<td>$91-130B</td>
+<td>0.85</td>
+<td>Post-slavery forced labor (1865-1928). <span class="entity-link" title="TCI">Tennessee Coal &amp; Iron</span> → <span class="entity-link" title="US-Steel">U.S. Steel</span> → <span class="entity-link">Nippon-Steel</span> acquisition. Corporate succession = liability succession.</td>
+</tr>
+<tr>
+<td><strong><span class="entity-link" title="Redlining">Subprime Lending</span></strong></td>
+<td>—</td>
+<td>—</td>
+<td><span class="entity-link" title="Wells-Fargo">Wells Fargo</span> "ghetto loans." <span class="entity-link" title="gamma-coefficient">Gamma</span> = 3.2x (Black borrowers targeted at 3.2x rate of white borrowers with identical credit).</td>
+</tr>
+<tr>
+<td><strong><span class="entity-link" title="Tulsa-1921">Tulsa 1921</span></strong></td>
+<td>$38M-$770M</td>
+<td>DCR = ∞</td>
+<td>Value annihilated, not transferred. Racism overrode economic rationality.</td>
+</tr>
+<tr>
+<td><strong>Private Prisons</strong></td>
+<td>$182B/year</td>
+<td>0.92</td>
+<td>GEO Group, CoreCivic. Stock tickers and annual reports. Named defendants with quarterly earnings.</td>
+</tr>
+<tr>
+<td><strong>Defense/MIC</strong></td>
+<td>$238-297B/year</td>
+<td>0.28-0.35</td>
+<td>Top 5 contractors returned $46.8B to shareholders in 2023-2024. Asymmetric Extraction Multiplier: 480:1 (SM-6 missile vs. Shahed drone).</td>
+</tr>
+<tr>
+<td><strong>Port Arthur, TX</strong></td>
+<td>$30B+</td>
+<td>0.92</td>
+<td>Motiva refinery (Saudi Aramco). Environmental racism. Cancer alley.</td>
+</tr>
+<tr>
+<td><strong>Gary, Indiana</strong></td>
+<td>$2.6-13.8B</td>
+<td>0.85</td>
+<td><span class="entity-link" title="US-Steel">U.S. Steel</span> deindustrialization. <span class="entity-link">Nippon-Steel</span> acquiring the liability.</td>
+</tr>
+<tr>
+<td><strong>Highway/Urban Renewal</strong></td>
+<td>$1.2T+</td>
+<td>—</td>
+<td>GM, Chevron, ExxonMobil, Bridgestone. Infrastructure as extraction.</td>
+</tr>
+<tr>
+<td><strong>Insulin Pricing</strong></td>
+<td>$412.9B/year</td>
+<td>—</td>
+<td>Eli Lilly, Novo Nordisk, CVS Caremark. Pharmaceutical extraction.</td>
+</tr>
+<tr>
+<td><strong>Puerto Rico Debt</strong></td>
+<td>$74.8B</td>
+<td>—</td>
+<td>Aurelius, Baupost, Stone Lion. Vulture fund extraction from a territory.</td>
+</tr>
+<tr>
+<td><strong>Hawai'i Land</strong></td>
+<td>$18-203B</td>
+<td>—</td>
+<td>A&amp;B (NYSE:ALEX), Castle &amp; Cooke → Dole. Plantation-to-real-estate conversion.</td>
+</tr>
+<tr>
+<td><strong>Philadelphia/Linebarger</strong></td>
+<td>$2.4B</td>
+<td>—</td>
+<td>93% disparate impact. Municipal debt collection as extraction.</td>
+</tr>
+<tr>
+<td><strong>Washington State</strong></td>
+<td>$54-277B</td>
+<td>0.952</td>
+<td>52 defendants, 13 mechanisms, 25 Gamma values. Full report sent to state reparations commission advisor.</td>
+</tr>
+<tr>
+<td><strong>New Jersey</strong></td>
+<td>—</td>
+<td>0.97</td>
+<td>Prudential, Princeton, Rutgers. Working with state reparations council contacts.</td>
+</tr>
+<tr>
+<td><strong><span class="entity-link" title="trump-baby-accounts">OBBBA / Baby Accounts</span></strong></td>
+<td>$1.35T</td>
+<td>0.80</td>
+<td>Trump-era wealth transfer mechanism. Cross-analysis complete.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="epstein-financial-network">Epstein Financial Network</h3>
+<table>
+<thead>
+<tr>
+<th>Thread</th>
+<th>Key Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Leon Black / Apollo</strong></td>
+<td>$158M in "advisory fees." Horvath connection. Apollo Global structure. Prosecutorial brief ready.</td>
+</tr>
+<tr>
+<td><strong>Wexner</strong></td>
+<td>Full deposition transcript (6,454 lines, Feb 18, 2026). 387 Epstein mentions, 96 "don't know," 45 "don't recall." Bayesian analysis: joint probability of truthfulness &lt; 1 in 850 decillion. Named Élie de Rothschild as introducer.</td>
+</tr>
+<tr>
+<td><strong>European front</strong></td>
+<td>France: Colom (EdR adviser), Siad, Chaslin. Norway: Brende (WEF CEO resigned). UK: Prince Andrew arrested Feb 19. Switzerland: WEF internal investigation.</td>
+</tr>
+<tr>
+<td><strong>Qatar</strong></td>
+<td>Financial flows through sovereign wealth. Still mapping.</td>
+</tr>
+<tr>
+<td><strong>Full corpus</strong></td>
+<td>14,993 DOJ documents, 3.5 million pages. ~1/9 processed. Searchable index built.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="part-iv-the-institutional-architecture">Part IV: The Institutional Architecture</h2>
+<h3 id="reparations-finance-lab-rfl">Reparations Finance Lab (RFL)</h3>
+<ul>
+<li><strong>Role:</strong> Institutional home for the academic and policy work</li>
+<li><strong>Wesley's title:</strong> Research Director</li>
+<li><strong>Founder:</strong> Enith Martin Williams</li>
+<li><strong>Structure:</strong> Fiscally sponsored 501(c)(3)</li>
+<li><strong>Focus:</strong> Quantitative research on reparations economics</li>
+</ul>
+<h3 id="cnhrr-haitian-national-committee-for-restitution-and-reparation">CNHRR (Haitian National Committee for Restitution and Reparation)</h3>
+<ul>
+<li><strong>Wesley's role:</strong> Secrétariat Technique, U.S. Support Committee</li>
+<li><strong>What it is:</strong> Haitian government body (21 members, sworn in Sept 8, 2025) tasked with building the restitution case against France</li>
+<li><strong>Housed at:</strong> Université d'État d'Haïti (UEH), under the Rectorate</li>
+<li><strong>Co-President:</strong> Dieuseul Predelus (Rector of UEH)</li>
+<li><strong>Executive Secretary:</strong> Ronald Jean-Jacques (Wesley's direct contact)</li>
+<li><strong>2026 roadmap includes:</strong> Actuarial calculations for negotiation amounts (Axis 7)... this is exactly what EEDTM provides</li>
+</ul>
+<h3 id="caricom-reparations-architecture">CARICOM Reparations Architecture</h3>
+<ul>
+<li><strong>Centre for Reparation Research (CRR)</strong> at UWI Mona, Jamaica... Director Sonjah Stanley Niaah has engaged, sharing BARSS work with CARICOM Secretariat</li>
+<li><strong>CARICOM 50th Summit (Feb 2026):</strong> PMSC tasked with reviewing revised Ten-Point Plan before CHOGM November 2026</li>
+<li><strong>UWI SALISES PhD application:</strong> March 31 deadline, board discretionary admission (no master's required)</li>
+</ul>
+<h3 id="academic-validators">Academic Validators</h3>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Institution</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="entity-link" title="Thomas-Craemer">Thomas Craemer</span></td>
+<td>UConn, Political Science</td>
+<td>Active collaboration. Accepted Russell Sage co-PI. Writing WA State reparations report.</td>
+</tr>
+<tr>
+<td>Kim Oosterlinck</td>
+<td>ULB Solvay, Finance</td>
+<td>Email sent Feb 28. His archival data is the foundation of the Haiti paper.</td>
+</tr>
+<tr>
+<td>Pepijn Brandon</td>
+<td>VU Amsterdam / IISH</td>
+<td>Email sent Feb 24. EUR 10M TASTADE ERC project on slavery economics.</td>
+</tr>
+<tr>
+<td>Bas van Bavel</td>
+<td>Utrecht, Distinguished Professor</td>
+<td>Email sent Feb 24. Spinoza Prize. "Government as Organized Violence-Cum-Robbery."</td>
+</tr>
+<tr>
+<td>Ewout Frankema</td>
+<td>Wageningen, Full Professor</td>
+<td>Email sent Feb 24. "Great Divergence to South-South Divergence."</td>
+</tr>
+<tr>
+<td>Sonjah Stanley Niaah</td>
+<td>UWI, Director CRR</td>
+<td>Responded Feb 25. Sharing work with CARICOM Secretariat.</td>
+</tr>
+<tr>
+<td>Marlene Daut</td>
+<td>Yale</td>
+<td>Prior connection. Introduced Wesley to AJ+ journalist.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="media-outreach">Media &amp; Outreach</h3>
+<ul>
+<li><strong><span class="entity-link">AJ+</span> Français:</strong> 3x Emmy journalist (Ibtissem Guenfoud) interested in documentary on French banks and Haiti</li>
+<li><strong>Substack (AMMO series):</strong> Data-driven posts on extraction economics</li>
+<li><strong>ProPublica:</strong> Freelance pitch sent (Bondi hearing forensic analysis)</li>
+</ul>
+<h3 id="grant-applications-active">Grant Applications (Active)</h3>
+<table>
+<thead>
+<tr>
+<th>Funder</th>
+<th>Deadline</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Russell Sage SPEI</td>
+<td>March 11 LOI</td>
+<td>$150K</td>
+<td>Craemer accepted as co-PI</td>
+</tr>
+<tr>
+<td>RWJF Local Data</td>
+<td>March 3</td>
+<td>$50K</td>
+<td>Submitted</td>
+</tr>
+<tr>
+<td>Nathan Cummings</td>
+<td>Rolling</td>
+<td>$100K</td>
+<td>Pending</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phd-applications-active">PhD Applications (Active)</h3>
+<table>
+<thead>
+<tr>
+<th>Institution</th>
+<th>Deadline</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UWI Mona SALISES</td>
+<td>March 31</td>
+<td>Primary target. Stanley Niaah engaged.</td>
+</tr>
+<tr>
+<td>Glasgow GCCDR</td>
+<td>June 1</td>
+<td>Parallel. Stanley Niaah on board.</td>
+</tr>
+<tr>
+<td>Sorbonne VAE</td>
+<td>Rolling</td>
+<td>Email sent Feb 24</td>
+</tr>
+<tr>
+<td>Bordeaux VAE</td>
+<td>Rolling</td>
+<td>Email sent Feb 24</td>
+</tr>
+<tr>
+<td>EHESS VAE</td>
+<td>April 30</td>
+<td>Email sent Feb 24</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="part-v-named-defendants-corporate-succession-chains">Part V: Named Defendants (Corporate Succession Chains)</h2>
+<p>BARSS doesn't target "systems." It names institutions with stock tickers, balance sheets, and legal successors.</p>
+<h3 id="haiti-defendants">Haiti Defendants</h3>
+<table>
+<thead>
+<tr>
+<th>Original Entity (1825)</th>
+<th>Modern Successor</th>
+<th>Estimated Exposure</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Caisse des Dépôts et Consignations</td>
+<td><strong><span class="entity-link" title="Credit-Mutuel-CIC">Crédit Mutuel-CIC</span></strong></td>
+<td>$10-14B</td>
+<td>Corporate succession, debt holder</td>
+</tr>
+<tr>
+<td>Maison <span class="entity-link">Rothschild</span></td>
+<td><strong>Rothschild &amp; Co</strong></td>
+<td>$3-7B</td>
+<td>Syndicate commission (<span class="entity-link" title="phi-upstream">Phi</span> = 0.451)</td>
+</tr>
+<tr>
+<td>National City Bank of New York</td>
+<td><strong><span class="entity-link" title="Citibank">Citigroup</span></strong></td>
+<td>$2.1-2.8B</td>
+<td><span class="entity-link" title="1914-Gold-Seizure">1914 gold seizure</span>, SDNY jurisdiction</td>
+</tr>
+<tr>
+<td>Jacques Laffitte (syndicate lead)</td>
+<td>Succession chain under research</td>
+<td>TBD</td>
+<td>Laffitte → Comptoir National d'Escompte → ?</td>
+</tr>
+</tbody>
+</table>
+<h3 id="us-domestic-defendants-selected">U.S. Domestic Defendants (Selected)</h3>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Case</th>
+<th>Exposure</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><span class="entity-link">Nippon-Steel</span></strong> (acquiring <span class="entity-link" title="US-Steel">U.S. Steel</span>)</td>
+<td><span class="entity-link" title="Convict-Leasing">Convict Leasing</span>, Gary</td>
+<td>$2.6-13.8B</td>
+<td><span class="entity-link">TCI</span> successor liability</td>
+</tr>
+<tr>
+<td><strong><span class="entity-link" title="Wells-Fargo">Wells Fargo</span></strong></td>
+<td>Subprime</td>
+<td>—</td>
+<td>"Ghetto loans," <span class="entity-link" title="gamma-coefficient">Gamma</span> = 3.2x</td>
+</tr>
+<tr>
+<td><strong>GEO Group (NYSE: GEO)</strong></td>
+<td>Private Prisons</td>
+<td>$182B/year sector</td>
+<td>Stock ticker defendant</td>
+</tr>
+<tr>
+<td><strong>CoreCivic (NYSE: CXW)</strong></td>
+<td>Private Prisons</td>
+<td>$182B/year sector</td>
+<td>Stock ticker defendant</td>
+</tr>
+<tr>
+<td><strong>Lockheed Martin, RTX, Boeing, Northrop, GD</strong></td>
+<td>Defense/MIC</td>
+<td>$238-297B/year</td>
+<td>Top 5 by shareholder returns</td>
+</tr>
+</tbody>
+</table>
+<h3 id="international-defendants">International Defendants</h3>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Case</th>
+<th>Exposure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><span class="entity-link" title="LISCR-LLC">LISCR LLC</span> (Cohen family)</strong></td>
+<td>Liberia Maritime</td>
+<td>$75-150B</td>
+</tr>
+<tr>
+<td><strong>Umicore</strong></td>
+<td>Belgium-Congo (<span class="entity-link">UMHK</span> successor)</td>
+<td>Part of $177-500B</td>
+</tr>
+<tr>
+<td><strong>GBL (Frère-Rothschild)</strong></td>
+<td>Belgium-Congo</td>
+<td>Belgian court precedent (Dec 2024 metis ruling)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="part-vi-active-strategic-projects">Part VI: Active Strategic Projects</h2>
+<h3 id="project-phoenix"><span class="entity-link" title="Project-Phoenix">Project Phoenix</span></h3>
+<ul>
+<li><span class="entity-link" title="Phoenix-Zone">SEZ</span>-based extraction-proof development model for Haiti</li>
+<li>EUR 2-3B settlement target</li>
+<li>Designed so extracted communities own the infrastructure from Day 1</li>
+</ul>
+<h3 id="grand-blue-line"><span class="entity-link" title="Grand-Blue-Line">Grand Blue Line</span></h3>
+<ul>
+<li>Atlantic coalition: Mexico + Caribbean (<span class="entity-link">CARICOM</span>) + Liberia</li>
+<li>Combined leverage against European and American defendants</li>
+<li>Q1 2026 launch target</li>
+</ul>
+<h3 id="sakala-okra-solar"><span class="entity-link">SAKALA</span> / Okra Solar</h3>
+<ul>
+<li>50,000 household solar connections in Haiti</li>
+<li>$300/unit, community-owned</li>
+<li>Clean of <span class="entity-link" title="BAM-BAM-Syndicate">BAM BAM</span> family involvement (due diligence complete)</li>
+</ul>
+<h3 id="konbit-model"><span class="entity-link">Konbit</span> Model</h3>
+<ul>
+<li>22 cooperative sectors</li>
+<li>Community ownership architecture</li>
+<li>Designed to prevent post-settlement re-extraction</li>
+</ul>
+<h3 id="amna-military-academy"><span class="entity-link">AMNA</span> Military Academy</h3>
+<ul>
+<li>20-year institution for Haiti</li>
+<li>$236M projected surplus</li>
+<li>14 revenue streams</li>
+<li>Professional military as national capacity, not foreign dependency</li>
+</ul>
+<h3 id="rothschild-book">Rothschild Book</h3>
+<ul>
+<li><strong>Title:</strong> "The Upstream Constant: How One Family Financed 200 Years of Extraction"</li>
+<li>10 chapters tracing financial network from 1825 to Epstein</li>
+<li>Also a Trojan horse for archive access (Rothschild London, ANMT Roubaix, Baring London)</li>
+</ul>
+<hr />
+<h2 id="part-vii-the-data-infrastructure">Part VII: The Data Infrastructure</h2>
+<h3 id="barss-intelligence-pipeline-bip">BARSS Intelligence Pipeline (BIP)</h3>
+<p>Operational since Feb 2026. Seven modules:</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Source</th>
+<th>What It Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Economics</td>
+<td>World Bank WDI</td>
+<td>18 indicators, 21 countries, baseline comparisons</td>
+</tr>
+<tr>
+<td>Entities</td>
+<td>ICIJ Offshore Leaks</td>
+<td>494K entities, 929K officers, 3.5M relationships. BAM BAM report: 181 records.</td>
+</tr>
+<tr>
+<td>Screener</td>
+<td>OFAC SDN + OpenSanctions</td>
+<td>Sanctions screening for all vault defendants</td>
+</tr>
+<tr>
+<td>Events</td>
+<td>GDELT Doc API</td>
+<td>Real-time news monitoring on named actors</td>
+</tr>
+<tr>
+<td>Displacement</td>
+<td>HDX HAPI</td>
+<td>Haiti IDP tracking, humanitarian data</td>
+</tr>
+<tr>
+<td>Epstein Corpus</td>
+<td>DOJ releases</td>
+<td>14,993 documents, 3.5M pages, searchable index</td>
+</tr>
+<tr>
+<td>Charts</td>
+<td>Datawrapper API + barss_charts</td>
+<td>Automated visualization pipeline, 60+ published charts</td>
+</tr>
+</tbody>
+</table>
+<h3 id="publication-pipeline">Publication Pipeline</h3>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Format</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Upstream Constant (Oosterlinck paper)</td>
+<td>Academic paper (Explorations in Economic History)</td>
+<td>Draft complete, awaiting Oosterlinck response</td>
+</tr>
+<tr>
+<td>5 additional academic papers</td>
+<td>Various journals</td>
+<td>Outlined</td>
+</tr>
+<tr>
+<td>Haiti book manuscript</td>
+<td>Full-length</td>
+<td>Draft complete</td>
+</tr>
+<tr>
+<td>Substack AMMO series</td>
+<td>22 planned posts</td>
+<td>4 published</td>
+</tr>
+<tr>
+<td>Brattle-style HTML reports</td>
+<td>Interactive, chart-embedded</td>
+<td>6 built (Haiti, WA, Civic AI, Defense, Wexner, Bondi)</td>
+</tr>
+<tr>
+<td>Magnum Opus PDF</td>
+<td>Comprehensive research portfolio</td>
+<td>Built, 9.3 MB, sent to 8+ contacts</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="part-viii-what-im-not">Part VIII: What I'm Not</h2>
+<p>Transparency matters. Especially in work like this.</p>
+<ul>
+<li><strong>Not funded by anyone with an agenda.</strong> No political party, no government, no law firm paying for a predetermined conclusion. The grants I'm applying for are academic research grants.</li>
+<li><strong>Not a lawyer.</strong> The litigation strategy exists, but I build the evidence base, not the filings. When the time comes, law firms will handle that.</li>
+<li><strong>Not naive about the opposition.</strong> The defendants in this portfolio include <span class="entity-link">Rothschild</span>, <span class="entity-link" title="Citibank">Citigroup</span>, <span class="entity-link" title="Credit-Mutuel-CIC">Crédit Mutuel-CIC</span>, and several sovereign governments. I know the odds. I also know the math is right, and math doesn't care about odds.</li>
+<li><strong>Not in a hurry.</strong> This body of work took years to build and will take more years to deploy. Patience isn't weakness. It's strategy.</li>
+<li><strong>Not doing this alone.</strong> The institutional architecture section above shows the network. It's growing.</li>
+</ul>
+<hr />
+<h2 id="part-ix-the-thesis-in-one-paragraph">Part IX: The Thesis in One Paragraph</h2>
+<p>Elite economic extraction is systematic, predictable, and mathematically measurable. The same families and institutions appear across centuries, shifting mechanisms when one is blocked but preserving the total capture rate (<span class="entity-link" title="theta-constant">Theta</span> ≈ 0.80). Racism functions as extraction technology... differential targeting (<span class="entity-link" title="gamma-coefficient">Gamma</span>) maximizes extraction from Black and Brown populations, though the framework reveals that working-class white populations are extracted too, just at lower rates. The racial wealth gap ($14 trillion in the U.S.) understates the problem because it measures relative disadvantage between two victim groups rather than total theft by elites. The real question isn't "how much do Black families lag behind white families?" It's "how much have elite institutions taken from everyone, and how did they use race to take more from some than others?" EEDTM answers both questions with numbers, names, and corporate succession chains.</p>
+<hr />
+<p><em>Last updated: 2026-03-01</em>
+<em>Total documented damages: $8-12 trillion across 23 cases</em>
+<em>Named perpetrators: 850+</em>
+<em>Reusable: Yes. Adjust Part III emphasis and Part V detail for specific contacts.</em></p>
+</div>
+<div class="footer">
+    BARSS (Bertil's Analytics Research Sciences &amp; Sorceries) | Reparations Finance Lab<br>
+    wbertil@barssforhaiti.com | March 2026<br>
+    <em>This document is a strategic briefing. Distribution authorized at recipient's discretion.</em>
+</div>
+</body>
+</html>

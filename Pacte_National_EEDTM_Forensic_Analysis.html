@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pacte National: Article-by-Article Cold Analysis + EEDTM Extraction Forensics</title>
+<style>
+  @page { margin: 1in; }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #1a1a1a;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 40px 50px;
+    background: #fff;
+  }
+  h1 { font-family: 'Times New Roman', Times, serif; }
+  h2 { font-family: 'Times New Roman', Times, serif; border-bottom: 1px solid #ccc; padding-bottom: 6px; }
+  h3 { font-family: 'Times New Roman', Times, serif; }
+  h4 { font-family: 'Times New Roman', Times, serif; }
+  code {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    background: #f5f5f5;
+    padding: 2px 5px;
+    border-radius: 3px;
+  }
+  table { page-break-inside: avoid; }
+  strong { color: #000; }
+  a { color: #1a73e8; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  hr { page-break-after: avoid; }
+  @media print {
+    body { padding: 0; font-size: 12pt; }
+    h1 { font-size: 22pt; }
+    h2 { font-size: 18pt; }
+    h3 { font-size: 15pt; }
+  }
+</style>
+</head>
+<body>
+<h1 style="font-size:28px;font-weight:bold;">Pacte National: Article-by-Article Cold Analysis + EEDTM Extraction Forensics</h1>
+<p style="margin:10px 0;"><strong>Analyst:</strong> BARSS Research Division</p>
+<p style="margin:10px 0;"><strong>Date:</strong> February 25, 2026</p>
+<p style="margin:10px 0;"><strong>Source Document:</strong> Haiti_Pacte_National_2026-02-23_Full_Text (27 articles, 4 pages)</p>
+<p style="margin:10px 0;"><strong>Framework:</strong> EEDTM / EDTM with Resistance-Ratchet, PGSL, Double-Extraction</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<div style="background:#e8f4f8;border-left:4px solid #0c5460;padding:16px 20px;margin:20px 0;border-radius:4px;"><strong style="color:#0c5460;">Executive Summary</strong><br>The Pacte National is not a governance document. It is an <strong>extraction-enabling instrument</strong> disguised as a democratic transition framework. Read through EEDTM, it accomplishes three things: (1) consolidates unchecked executive power in a private-sector PM with zero electoral mandate, (2) creates constitutional amendment authority without constitutional basis, and (3) contains zero accountability mechanisms for the elite families who finance both the gangs and the government. Theta on Haitian state capacity is preserved at ~0.85. The Resistance Ratchet turns: the CPT (M1) is replaced by sole executive rule (M2). The extraction rate doesn't change. Only the vehicle does.</div>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h1 style="font-size:28px;font-weight:bold;">PART I: ARTICLE-BY-ARTICLE COLD ANALYSIS</h1>
+<h2 style="font-size:24px;font-weight:bold;">Section 1: Structure du Pouvoir (Articles 1-4)</h2>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 1</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Le pacte national encadre la période intérimaire de manière à permettre aux nouvelles autorités de mobiliser efficacement l'appareil d'état afin de créer sans délai les conditions sécuritaires nécessaires à l'organisation d'élections inclusives et transparentes selon le calendrier établi par le Conseil électoral provisoire CEP.</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The national pact governs the interim period so as to allow the new authorities to effectively mobilize the state apparatus in order to create without delay the security conditions necessary for the organization of inclusive and transparent elections according to the calendar established by the Provisional Electoral Council (CEP).</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Establishes a stated purpose: security conditions for elections</li>
+<li style="margin:4px 0;">References the CEP calendar, anchoring the timeline to an existing institutional body</li>
+<li style="margin:4px 0;">Uses "inclusives et transparentes" ... the right vocabulary for international legitimacy</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>No definition of "période intérimaire."</strong> No start date (implied Feb 7 but unstated), no end date, no maximum duration. The "interim period" could last indefinitely</li>
+<li style="margin:4px 0;"><strong>No definition of "conditions sécuritaires nécessaires."</strong> Who determines when security is sufficient? The PM himself. This is a self-referential trigger: the interim ends when the PM says conditions are met, and the PM decides when conditions are met</li>
+<li style="margin:4px 0;"><strong>No mention of the constitutional basis</strong> for this authority. The 1987 Constitution doesn't authorize a "pacte national" to allocate executive power</li>
+<li style="margin:4px 0;"><strong>"Sans délai" is meaningless</strong> without a deadline. "Without delay" has no legal force when there's no consequence for delay</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> This article creates an <strong>open-ended mandate with self-assessed completion criteria</strong>. It reads like a democratic commitment but functions as a blank check.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 2</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>À la fin du mandat du conseil présidentiel de transition le 7 février 2026, le conseil des ministres sous la présidence du premier ministre Alex Didier Aimé exerce le pouvoir exécutif jusqu'à l'organisation des élections conformément au calendrier électoral établi par le conseil électoral provisoire.</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> At the end of the mandate of the Presidential Transitional Council on February 7, 2026, the Council of Ministers under the presidency of Prime Minister Alex Didier Aimé exercises executive power until the organization of elections in accordance with the electoral calendar established by the Provisional Electoral Council.</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Names a specific transition date (Feb 7, 2026)</li>
+<li style="margin:4px 0;">Names the successor authority (Council of Ministers under the PM)</li>
+<li style="margin:4px 0;">References the CEP calendar again for temporal anchoring</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>Names Fils-Aimé personally.</strong> This is not a transfer to an office, it's a transfer to a person. If he dies, resigns, or is incapacitated, there's no succession mechanism</li>
+<li style="margin:4px 0;"><strong>Misspells his own name</strong> ("Alex" not "Alix"). Either the drafter didn't care, or this was rushed. Neither is good for a founding governance document</li>
+<li style="margin:4px 0;"><strong>"Jusqu'à l'organisation des élections"</strong> ... no deadline. Haiti hasn't held elections since 2016. The CPT was supposed to organize them by Feb 7, 2026. They didn't. This article just resets the clock with the same vague promise</li>
+<li style="margin:4px 0;"><strong>No separation of powers.</strong> The PM gets "le pouvoir exécutif" with no legislative check (parliament empty since 2023), no judicial check (judiciary non-functional), and no independent oversight body</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> This article <strong>concentrates all state power in one unelected individual</strong> with no constitutional basis, no term limit, and no succession plan. In any other context, this would be called an autogolpe.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 3</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Dès la signature du pacte national, le premier ministre Alix Didier Aimé entame des consultations pour former un cabinet ministériel impartial, technique et efficace avec des hommes et des femmes choisis sur la base de critères de compétences, d'objectivité et d'éthique.</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> Upon the signing of the national pact, Prime Minister Alix Didier Aimé begins consultations to form an impartial, technical, and effective ministerial cabinet with men and women chosen on the basis of criteria of competence, objectivity, and ethics.</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Calls for a technocratic cabinet (competence, objectivity, ethics)</li>
+<li style="margin:4px 0;">Gender-inclusive language ("hommes et des femmes")</li>
+<li style="margin:4px 0;">"Consultations" implies input from stakeholders</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>PM has sole appointment power</strong> with no confirmation mechanism. He "entame des consultations" but is not bound by them. There's no parliament to confirm, no vetting body, no required stakeholder approval</li>
+<li style="margin:4px 0;"><strong>No disqualification criteria.</strong> Nothing prevents appointment of individuals with conflicts of interest, business ties to oligarchs, or family connections to gang-financing networks</li>
+<li style="margin:4px 0;"><strong>"Impartial, technique et efficace" is aspirational, not enforceable.</strong> No metric, no review, no consequence for appointing a partisan hack</li>
+<li style="margin:4px 0;"><strong>Already violated.</strong> The Nov 16, 2024 cabinet retained 8 Conille ministers and added 10 new ones. The Feb 23, 2026 reshuffle replaced the Finance Minister. None of these went through any consultative process described here</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> Fils-Aimé picks whoever he wants. The article provides rhetorical cover for unchecked appointment power.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 4</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Les membres du gouvernement sont des serviteurs de l'état engagés dans une œuvre collective et citoyenne de restauration de la sécurité et d'organisation des élections. Ils doivent s'abstenir d'utiliser les ressources publiques à des fins partisanes et éviter d'instrumentaliser l'appareil d'état à des fins politiques.</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> Members of the government are servants of the state engaged in a collective and civic endeavor to restore security and organize elections. They must refrain from using public resources for partisan purposes and avoid instrumentalizing the state apparatus for political ends.</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Establishes a public service ethic (servants, not rulers)</li>
+<li style="margin:4px 0;">Prohibits partisan use of state resources</li>
+<li style="margin:4px 0;">Prohibits instrumentalizing state apparatus for political ends</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>No enforcement mechanism.</strong> "Doivent s'abstenir" (must abstain) ... or what? There is no inspector general, no anti-corruption body, no judicial review, no recall mechanism</li>
+<li style="margin:4px 0;"><strong>No financial disclosure requirement.</strong> Ministers can hold private business interests, board seats, and financial relationships with oligarchs without reporting</li>
+<li style="margin:4px 0;"><strong>Doesn't define "fins partisanes" or "fins politiques."</strong> Is appointing your business partner partisan? Is rewarding your political faction's donors political? Without definitions, this is decorative</li>
+<li style="margin:4px 0;"><strong>Ignores the fundamental conflict:</strong> The PM himself is a private sector figure (Chamber of Commerce chair, BUH board member). The private sector already IS the state under this arrangement. You can't instrumentalize the state for political ends when the private sector IS the political end</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> An ethics clause without teeth. The fox pledges not to eat the chickens.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h2 style="font-size:24px;font-weight:bold;">Section 2: Mission du Gouvernement (Articles 5-6)</h2>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 5</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Le gouvernement ayant à sa tête le premier ministre Alix Didier Aimé exerce toutes les attributions conférées par la constitution et les dispositions du pacte national.</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The government, headed by Prime Minister Alix Didier Aimé, exercises all powers conferred by the constitution and the provisions of the national pact.</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">References the constitution as a source of authority</li>
+<li style="margin:4px 0;">Dual-source legitimacy (constitution + pacte)</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>The constitution doesn't confer these attributions.</strong> The 1987 Constitution requires a president, a parliament, and a PM appointed through constitutional process. None of that exists here. Invoking the constitution while violating it is not legal authority ... it's legal theater</li>
+<li style="margin:4px 0;"><strong>"Toutes les attributions"</strong> = ALL powers. Executive, and by default legislative and judicial since those branches don't function. This is plenary power claimed through a non-constitutional instrument</li>
+<li style="margin:4px 0;"><strong>Names Fils-Aimé again personally.</strong> Third article naming him by name. This is a personal mandate, not an institutional one</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> Claims constitutional authority that doesn't exist. The constitution is invoked as decoration, not as a binding framework.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 6</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>La mission du gouvernement est de: [7 bullet points covering security, services, defense cooperation, institutional strengthening, dialogue committee, electoral administration]</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The mission of the government is to: [7 bullet points covering security, services, defense cooperation, institutional strengthening, dialogue committee, electoral administration]</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>Most substantive article in the document.</strong> Actually lists concrete (if vague) responsibilities</li>
+<li style="margin:4px 0;">Mentions service delivery to precarious neighborhoods, rural zones, and violence-affected areas ... acknowledges the crisis</li>
+<li style="margin:4px 0;">References UNSC Resolution 2793-2025 (the FRG/MSS mandate), grounding international cooperation in existing law</li>
+<li style="margin:4px 0;">Calls for a "comité ad hoc" for permanent dialogue ... at least gestures at inclusion</li>
+<li style="margin:4px 0;">Names the goal: transmit power to elected officials</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>No budgets, no timelines, no metrics.</strong> "Fournir des services de base" ... which services? How much? By when? For whom specifically? With what money?</li>
+<li style="margin:4px 0;"><strong>No mention of who controls resources.</strong> Haiti's government budget is ~70% funded by international donors. Who decides allocation? The PM alone</li>
+<li style="margin:4px 0;"><strong>"Renforcer les structures de sécurité" without addressing the elephant:</strong> The PNH is infiltrated by gang-allied officers. The FADH was dissolved in 1995 and reconstituted in 2017 with fewer than 1,000 personnel. "Reinforce" without "reform" means pouring resources into compromised institutions</li>
+<li style="margin:4px 0;"><strong>The ad hoc dialogue committee has no authority.</strong> "Instaurer un dialogue permanent" ... dialogue toward what? With what binding force? This is a talking shop provision</li>
+<li style="margin:4px 0;"><strong>No mention of the 1.4 million IDPs.</strong> No resettlement plan, no IDP policy, no humanitarian coordination. 12% of the population is displaced and the governing charter doesn't mention them by category</li>
+<li style="margin:4px 0;"><strong>No economic policy beyond "electoral administration."</strong> No trade policy, no currency stabilization, no food security, no energy policy. A country where 51% of the population faces food insecurity and the governance charter has zero food policy</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> The longest article and the thinnest on substance. A checklist of aspirations with no implementation framework.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h2 style="font-size:24px;font-weight:bold;">Section 3: Sécurité (Articles 7-9)</h2>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 7</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Le gouvernement prend toutes les dispositions pour renforcer les capacités opérationnelles et institutionnelles de la Police Nationale d'Haïti (PNH) et les Forces Armées d'Haïti (FADH) dans la lutte contre les groupes armés...</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The government takes all measures to strengthen the operational and institutional capacities of the Haitian National Police (PNH) and the Armed Forces of Haiti (FADH) in the fight against armed groups...</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Names PNH and FADH as the security instruments</li>
+<li style="margin:4px 0;">Identifies armed groups as the threat</li>
+<li style="margin:4px 0;">Mentions maritime, air, and road security (territorial scope)</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>No mention of gang-state nexus.</strong> UN Panel of Experts has documented that CPT members, parliamentarians, and business elites finance armed groups. This article treats gangs as an external threat, not a state-embedded pathology</li>
+<li style="margin:4px 0;"><strong>No vetting mechanism</strong> for PNH/FADH personnel. The police force includes officers on gang payrolls. "Reinforce" without "purge" means you're arming the problem</li>
+<li style="margin:4px 0;"><strong>No metrics.</strong> What does success look like? Territorial percentage controlled? Crime rate? IDP return rate? Without measurables, "prend toutes les dispositions" is meaningless</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> Standard security boilerplate that ignores the structural problem: the people writing this pact are socially and economically adjacent to the people financing the gangs.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 8</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Le gouvernement définit le protocole de coopération entre les forces nationales de sécurité et la Force de Répression des Gangs (FRG)...</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The government defines the cooperation protocol between the national security forces and the Gang Repression Force (FRG)...</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Explicitly names the FRG (the renamed MSS, UNSC-mandated multinational force)</li>
+<li style="margin:4px 0;">References Resolution 2793-2025 (legal basis for international presence)</li>
+<li style="margin:4px 0;">Calls for a defined protocol (framework, not ad hoc)</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>The FRG has 991 deployed against a 5,500 ceiling.</strong> This article pretends the force exists at meaningful scale. It doesn't. Kenya provided the bulk; other nations haven't met pledges</li>
+<li style="margin:4px 0;"><strong>No command structure defined.</strong> Who has operational control? The PM? The PNH director? The Kenyan force commander? This has been a persistent problem ... the FRG operates in a command vacuum</li>
+<li style="margin:4px 0;"><strong>No rules of engagement.</strong> Gang territories cover ~90% of Port-au-Prince. How does the FRG operate in those areas? What authority does it have? What are the limits?</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> References an international force that barely exists and doesn't define how it would work if it did.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 9</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Le gouvernement prend des dispositions pour remobiliser la commission nationale de désarmement et de démantellement et de réinsertion CNDDR.</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The government takes measures to remobilize the National Commission for Disarmament, Dismantlement, and Reintegration (CNDDR).</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Names DDR (disarmament, demobilization, reintegration) as necessary</li>
+<li style="margin:4px 0;">Acknowledges the CNDDR exists (or did)</li>
+<li style="margin:4px 0;">"Remobiliser" implies it existed and was defunded/sidelined</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>The CNDDR has been non-functional for years.</strong> "Remobilize" is optimistic for an institution that exists on paper only</li>
+<li style="margin:4px 0;"><strong>No DDR budget.</strong> International DDR programs cost $500M-$2B. Where's the money coming from?</li>
+<li style="margin:4px 0;"><strong>No discussion of who disarms.</strong> The gangs? The police officers on gang payrolls? The private security forces of the BAM BAM families? DDR without targeting the elite-gang nexus is performative</li>
+<li style="margin:4px 0;"><strong>No reintegration plan.</strong> "Réinsertion" into what economy? 51% food insecurity, no functioning labor market in gang-controlled zones</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> One sentence for a task that would require billions and years. Aspirational at best.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h2 style="font-size:24px;font-weight:bold;">Section 4: Conditions de Vie (Articles 10-11)</h2>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 10</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Le gouvernement met en œuvre des programmes axés sur: [social reinsertion, reparation for violence victims, job creation, community capacity building]</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The government implements programs focused on: [social reintegration, reparation for victims of violence, job creation, community capacity building]</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>Uses the word "réparation."</strong> For violence victims specifically, but still ... the word is in the governance charter</li>
+<li style="margin:4px 0;">Acknowledges IDPs ("déplacés internes en quête de leur foyer d'origine")</li>
+<li style="margin:4px 0;">Calls for productive employment for youth (acknowledges unemployment drives gang recruitment)</li>
+<li style="margin:4px 0;">Mentions community-level revenue generation (bottom-up, not just top-down)</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>"Réparation" here means violence victims, not extraction victims.</strong> No historical reparations, no mention of the 1825 indemnity, no elite accountability. This is reparation for symptoms, not causes</li>
+<li style="margin:4px 0;"><strong>No funding source identified.</strong> Programs "axés sur" these goals with what budget? Haiti's government collects ~$1.5B in revenue annually, ~70% from donors. There's no domestic fiscal capacity for these programs</li>
+<li style="margin:4px 0;"><strong>No implementing body.</strong> Who runs these programs? Which ministry? What NGO partners? What accountability?</li>
+<li style="margin:4px 0;"><strong>"Création d'emploi productif pour les jeunes"</strong> ... with what private sector? The private sector IS the government now. Are the BAM BAM families going to create jobs for the youth their commercial operations helped displace?</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> The only article that gestures at human welfare. Still no budget, no timeline, no implementing body.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 11</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Le gouvernement met aussi en œuvre en milieu rural un programme de réhabilitation des infrastructures productives pour recapitaliser les petites et moyennes entreprises et venir en aide aux ménages ruraux et aux déplacés internes.</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The government also implements in rural areas a program for the rehabilitation of productive infrastructure to recapitalize small and medium enterprises and provide assistance to rural households and internally displaced persons.</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Rural focus (most governance documents are Port-au-Prince-centric)</li>
+<li style="margin:4px 0;">SME recapitalization (recognizes destroyed small business capacity)</li>
+<li style="margin:4px 0;">Mentions rural households alongside IDPs</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>One sentence for rural Haiti.</strong> 60% of the population lives in rural areas. They get one sentence</li>
+<li style="margin:4px 0;"><strong>"Recapitaliser les PME"</strong> ... with what capital? From which banks? The BUH (where Fils-Aimé sits on the board)? The Unibank (Bigio family)? The same banks that have extracted from rural producers for decades?</li>
+<li style="margin:4px 0;"><strong>No land policy.</strong> Rural Haiti's core problem is land tenure insecurity. No mention</li>
+<li style="margin:4px 0;"><strong>No agricultural policy.</strong> No mention of food production, irrigation, seed distribution, market access</li>
+<li style="margin:4px 0;"><strong>No mention of how rural infrastructure was destroyed.</strong> Gang control of highways, elite land grabs, deforestation ... the CAUSES are absent</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> Token rural acknowledgment. One sentence for 6 million people.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h2 style="font-size:24px;font-weight:bold;">Section 5: Renforcement Institutionnel (Articles 12-15)</h2>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 12</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Les partis signataires conviennent de proposer en cette période d'exception un nombre limité de changement dans la loi mère...</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The signatory parties agree to propose during this exceptional period a limited number of changes to the mother law [constitution]...</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">"Nombre limité" ... at least constrains the scope of constitutional change</li>
+<li style="margin:4px 0;">"Consensus dégagé dans la société" ... references societal consensus as the basis</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>An unelected government claiming the right to amend the constitution is extraordinary.</strong> No matter how you frame it. "Période d'exception" doesn't create constitutional amendment authority. Only the process in Title XIII of the 1987 Constitution can amend the constitution (requires two consecutive legislatures)</li>
+<li style="margin:4px 0;"><strong>"Nombre limité" is undefined.</strong> Limited to what? 5 changes? 50? Who decides what's "limited"?</li>
+<li style="margin:4px 0;"><strong>"Loi mère" is repeated twice in the sentence</strong> ("la loi mère, la loi mère la base de consensus") ... either a transcription error or the drafters literally copy-pasted badly. Either way, the constitutional amendment article is itself garbled</li>
+<li style="margin:4px 0;"><strong>No public consultation process defined.</strong> "Consensus dégagé dans la société" ... determined how? By whom? Through what mechanism?</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> The most dangerous article in the document. An unelected PM claiming constitutional amendment authority through a non-constitutional instrument, and the article itself contains a copy-paste error.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 13</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Les modalités de mise en œuvre des changements subventionnés seront déterminées en concertation entre le pouvoir en place et les forces vives du pays...</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The modalities for implementing the subsidized [sic; likely intended: aforementioned] changes shall be determined in consultation between the sitting government and the vital forces of the country...</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Includes non-signatories ("signataire ou non signataires") in the consultation</li>
+<li style="margin:4px 0;">"Forces vives" is a broad category (political parties, civil society, unions, private sector)</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>"Subventionnés" is the wrong word.</strong> Should be "susmentionnés" (aforementioned). "Subventionnés" means "subsidized." The constitutional changes are described as "subsidized" changes. This is either a transcription error or reveals the drafters' unconscious framing: these changes are a subsidy to someone</li>
+<li style="margin:4px 0;"><strong>"En concertation" is not "with approval."</strong> Concertation means dialogue, not consent. The government consults, then decides unilaterally</li>
+<li style="margin:4px 0;"><strong>No mechanism for non-signatories to meaningfully participate.</strong> Moïse Jean-Charles (Pitit Dessalines) explicitly rejected the pact. How does he participate in constitutional amendment discussions?</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> Consultation without consent. And the word "subventionnés" is a Freudian slip worth noting.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 14</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Ces changements seront obligatoirement soumis à la ratification populaire lors du premier tour des prochaines élections...</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> These changes shall be mandatorily submitted to popular ratification during the first round of the upcoming elections...</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>Requires popular ratification.</strong> This is genuinely important. Constitutional changes must be voted on</li>
+<li style="margin:4px 0;">Concurrent with first-round elections (efficient, maximizes turnout)</li>
+<li style="margin:4px 0;">Makes ratification mandatory ("obligatoirement"), not optional</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>Bundling constitutional referendum with election day is a manipulation technique.</strong> Voters come to vote for candidates; the referendum rides their turnout. The constitutional questions get less scrutiny, less debate, less independent media coverage</li>
+<li style="margin:4px 0;"><strong>No separate ballot.</strong> No indication that constitutional changes will be presented independently. Could be bundled as one yes/no package (take it all or leave it all)</li>
+<li style="margin:4px 0;"><strong>No minimum turnout threshold.</strong> If elections happen in 30% of the territory (because the other 70% is gang-controlled), is that "ratification populaire"?</li>
+<li style="margin:4px 0;"><strong>No independent electoral observation specified.</strong> Who certifies the referendum results?</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> The best article in Section 5, and still compromised by the bundling mechanism.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 15</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Le décret électoral déterminera la durée des mandats des futurs élus en application des nouvelles dispositions constitutionnelles.</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The electoral decree shall determine the length of mandates of future elected officials in application of the new constitutional provisions.</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Connects mandate length to constitutional reform (logical sequencing)</li>
+<li style="margin:4px 0;">Uses "décret électoral" (formal legal instrument)</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>The current PM determines mandate lengths for future elected officials.</strong> An unelected leader decides how long elected leaders serve. This is structurally absurd</li>
+<li style="margin:4px 0;"><strong>No constraints on what the decree can contain.</strong> Could mandate 2-year terms (instability) or 7-year terms (entrenchment)</li>
+<li style="margin:4px 0;"><strong>Assumes the constitutional amendments in Art. 12-14 pass.</strong> What if they don't? No fallback</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> An unelected PM writing the rules for elected successors. The cart dictates to the horse.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h2 style="font-size:24px;font-weight:bold;">Section 6: Élections (Articles 16-18)</h2>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 16</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Le gouvernement prend toutes les dispositions pour créer un environnement sûr et stable propice au déroulement des élections...</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The government takes all measures to create a safe and stable environment conducive to the conduct of elections...</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Identifies the preconditions: road reopening, security cooperation</li>
+<li style="margin:4px 0;">Names all three security forces (PNH, FADH, FRG)</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>Contains a transcription error:</strong> "force de répétition des gangs" (force of gang repetition) instead of "force de répression des gangs" (gang suppression force). In the article about election security, they can't even name the security force correctly</li>
+<li style="margin:4px 0;"><strong>Repeats Article 7-8 content.</strong> This is the third time the document says "make things secure." Repetition is not a plan</li>
+<li style="margin:4px 0;"><strong>No timeline for when security conditions are met.</strong> Same problem as Article 1: self-assessed, open-ended</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> Redundant with Section 3. Adds nothing except a typo.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 17</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Le processus électoral en cours sera renforcé avec la mise en place par le CEP d'une administration professionnelle et moderne...</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The ongoing electoral process shall be strengthened with the establishment by the CEP of a professional and modern administration...</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>Most technically detailed article in the document.</strong> Actually specifies electoral infrastructure requirements</li>
+<li style="margin:4px 0;">Voter ID via ONI (Office National d'Identification) ... concrete institutional reference</li>
+<li style="margin:4px 0;">Updates electoral logistics to post-2015 administrative divisions (addresses a real technical gap)</li>
+<li style="margin:4px 0;">Digital technology for rapid partial results (reduces fraud window)</li>
+<li style="margin:4px 0;"><strong>Diaspora voting.</strong> Integrating Haitians abroad into the electoral register is significant. ~2 million Haitians in diaspora. Could transform electoral dynamics</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>CEP independence is not addressed.</strong> The CEP is "provisoire" (provisional) and has been for decades. Who appoints its members now? Under the CPT, it was the CPT. Now it's the PM. An election organized by an electoral council appointed by the person who benefits from delayed elections</li>
+<li style="margin:4px 0;"><strong>No timeline for voter registration.</strong> ONI card issuance for all eligible voters is a multi-year, multi-hundred-million-dollar undertaking. When does it start? When must it finish?</li>
+<li style="margin:4px 0;"><strong>Diaspora voting is enormous and unaddressed procedurally.</strong> How do Haitians in the US, Canada, France, Chile, Brazil vote? What consular infrastructure? What fraud prevention? This one bullet point implies an entire electoral architecture that doesn't exist</li>
+<li style="margin:4px 0;"><strong>No mention of campaign finance regulation.</strong> Elections without spending limits or transparency requirements = oligarch-funded outcomes</li>
+<li style="margin:4px 0;"><strong>No media access provisions.</strong> No equal airtime, no debate requirements, no protection for journalists</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> The best electoral article, still operating at the level of a wish list. Diaspora voting is a landmine: massive democratic potential, zero implementation framework.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 18</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Les frais de campagne des partis groupement et regroupement politique seront remboursés par l'état...</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> Campaign expenses of political parties, groups, and coalitions shall be reimbursed by the state...</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>Public campaign financing.</strong> This is genuinely progressive. State reimbursement of campaign costs reduces oligarch dependency</li>
+<li style="margin:4px 0;">Performance-based reimbursement (CEP recommendation based on electoral performance)</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>"Remboursés" means after the fact.</strong> Parties must spend first, then get reimbursed. Only parties with existing wealth (or wealthy backers) can run. This is a barrier to entry for genuine grassroots parties</li>
+<li style="margin:4px 0;"><strong>"Performance électorale" rewards winners.</strong> Parties that win get reimbursed; parties that lose don't (or get less). This entrenches incumbents and well-funded parties</li>
+<li style="margin:4px 0;"><strong>No spending caps.</strong> Reimbursement without limits means oligarch parties spend $10M, get $10M back. Grassroots parties spend $100K, get $100K back. The gap is preserved</li>
+<li style="margin:4px 0;"><strong>No private donation limits.</strong> Without caps on private financing + public reimbursement, you get the worst of both: oligarch money decides elections AND the state pays for it afterward</li>
+<li style="margin:4px 0;"><strong>Ministry of Finance controls reimbursement criteria.</strong> The PM's finance minister decides who gets reimbursed. Political tool</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> Public financing sounds progressive. Without spending caps and private donation limits, it's a subsidy to the already-powerful.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h2 style="font-size:24px;font-weight:bold;">Section 7: Comité de Suivi (Articles 19-21)</h2>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 19</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Pour assurer la mise en œuvre effective des dispositions du pacte national, une feuille de route à sortie d'un calendrier est élaborée par le gouvernement en concertation avec un comité de suivi.</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> To ensure the effective implementation of the provisions of the national pact, a roadmap with a timeline is developed by the government in consultation with a monitoring committee.</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Creates a roadmap with a calendar (timeline commitment)</li>
+<li style="margin:4px 0;">Oversight committee ("comité de suivi")</li>
+<li style="margin:4px 0;">"En concertation" implies collaborative development</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>The government writes its own roadmap.</strong> The oversight committee is consulted, but the government "elaborates" the plan. The entity being monitored designs the monitoring framework</li>
+<li style="margin:4px 0;"><strong>No independent secretariat.</strong> Who staffs the committee? Who provides data? Who verifies compliance?</li>
+<li style="margin:4px 0;"><strong>"À sortie d'un calendrier" is vague.</strong> A calendar with what deadlines? What milestones? What consequences for missed targets?</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> Self-designed oversight. The student writes the exam.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 20</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Le comité de suivi a un droit de regard sur la mise en œuvre du pacte...</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The monitoring committee has a right of oversight over the implementation of the pact...</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">"Droit de regard" (right to observe/review) ... establishes monitoring authority</li>
+<li style="margin:4px 0;">Covers both implementation and timeline compliance</li>
+<li style="margin:4px 0;">Links monitoring to election conditions</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>"Droit de regard" is the weakest possible oversight power.</strong> It means "right to look." Not right to block, not right to sanction, not right to publish, not right to replace. The committee can watch and that's it</li>
+<li style="margin:4px 0;"><strong>No reporting requirement.</strong> The committee isn't required to publish findings. No transparency mechanism</li>
+<li style="margin:4px 0;"><strong>No public accountability.</strong> If the committee finds violations, what happens? Nothing in the text. They observe, perhaps they comment, and the PM continues</li>
+<li style="margin:4px 0;"><strong>No access to information guaranteed.</strong> Can the committee access government budgets? Security briefings? Appointment records? Unstated</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> An oversight body with the power to watch. A security camera with no recording and no one monitoring the feed.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 21</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Après concertation avec le Premier ministre, le comité de suivi est composé de personnalités désignées par les secteurs signataires du présent pacte...</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> After consultation with the Prime Minister, the monitoring committee is composed of persons designated by the signatory sectors of the present pact...</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Multi-sector composition (political, syndical, private sector, civil society)</li>
+<li style="margin:4px 0;">Includes unions ("secteur syndical") ... a genuine labor voice</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>"Après concertation avec le Premier ministre."</strong> The PM has input on who oversees him. He doesn't appoint, but he's consulted. This compromises independence from the start</li>
+<li style="margin:4px 0;"><strong>"Bénévole" (voluntary/unpaid).</strong> The oversight committee works for free. In a country where 51% face food insecurity. This guarantees only the wealthy can serve. Union reps and civil society leaders from precarious backgrounds cannot afford to volunteer indefinitely</li>
+<li style="margin:4px 0;"><strong>"Sans interférer dans la gestion du pouvoir."</strong> The committee is explicitly prohibited from interfering in governance. It can watch. It cannot act. It is structurally impotent by design</li>
+<li style="margin:4px 0;"><strong>No non-signatory representation.</strong> Moïse Jean-Charles, the most vocal opposition, is excluded because Pitit Dessalines didn't sign. The opposition has no seat on the oversight body</li>
+<li style="margin:4px 0;"><strong>Private sector gets a seat.</strong> The same private sector that now holds executive power gets a seat on the body that oversees executive power. Self-oversight</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> The PM is consulted on his own watchdog, the watchdog works for free, and the watchdog is explicitly prohibited from doing anything. This is not oversight. This is theater.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h2 style="font-size:24px;font-weight:bold;">Section 8: Disposition Transitoire (Articles 22-23)</h2>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 22</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Les membres du gouvernement, les haut fonctionnaires qui souhaitent se présenter aux prochaines élections doivent démissionner de leur fonction dans un délai d'un mois...</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> Members of the government, senior officials who wish to run in the upcoming elections must resign from their positions within a period of one month...</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Prevents sitting ministers from using state resources to campaign</li>
+<li style="margin:4px 0;">One-month deadline (specific)</li>
+<li style="margin:4px 0;">Includes "haut fonctionnaires" (senior civil servants), not just ministers</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>One month is very short.</strong> Doesn't allow for proper transition planning. A minister resigns, who replaces them? The PM appoints a replacement (Art. 3) with no confirmation process</li>
+<li style="margin:4px 0;"><strong>Creates a revolving door.</strong> Minister resigns to run, PM appoints ally to replace them, original minister campaigns with insider knowledge and connections</li>
+<li style="margin:4px 0;"><strong>No cooling-off period after resignation.</strong> Can a minister resign Monday and announce candidacy Tuesday?</li>
+<li style="margin:4px 0;"><strong>Doesn't address the PM himself.</strong> Can Fils-Aimé run? He's not covered by "members du gouvernement" because the PM is a separate constitutional office. This is either an oversight or intentional</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> A reasonable anti-incumbency provision with gaps large enough to drive a campaign bus through.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 23</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Les agents exécutifs intérimaires qui souhaitent se porter candidat aux prochaines élections doivent démissionner de leur fonction au plus tard 2 mois avant la période d'inscription des candidats.</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> Interim executive agents who wish to stand as candidates in the upcoming elections must resign from their positions no later than 2 months before the candidate registration period.</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Extends resignation requirements to interim executive agents (mayors, local officials)</li>
+<li style="margin:4px 0;">Longer timeline (2 months before registration period) than Art. 22</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>"Agents exécutifs intérimaires" is undefined.</strong> Which positions? All interim appointees? Just executives? What about agency heads, public enterprise directors, ambassadors?</li>
+<li style="margin:4px 0;"><strong>The registration period itself is undefined.</strong> Two months before an undefined date is still undefined</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> Reasonable principle, vague application.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h2 style="font-size:24px;font-weight:bold;">Section 10: Disposition Finale (Articles 24-27)</h2>
+<div style="background:#fff3cd;border-left:4px solid #856404;padding:16px 20px;margin:20px 0;border-radius:4px;"><strong style="color:#856404;">Section 9 does not exist in the document. The numbering jumps from 8 to 10. Either a drafting error or a removed section.</strong><br></div>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 24</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Le pouvoir exécutif constitué sur la base de ce pacte reste en fonction jusqu'à l'installation des élus légitime issus des élections...</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The executive power constituted on the basis of this pact remains in office until the installation of legitimate elected officials resulting from the elections...</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Establishes that the endpoint is elected officials (not indefinite PM rule)</li>
+<li style="margin:4px 0;">References CEP calendar</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>No backstop date.</strong> "Until elected officials are installed" with no maximum. The CPT was supposed to organize elections and didn't. What if this government doesn't either? Haiti has not held elections since 2016. There is no institutional culture of meeting electoral deadlines</li>
+<li style="margin:4px 0;"><strong>No consequence for failure to hold elections.</strong> If elections don't happen by [date], what triggers? International intervention? New transitional process? Nothing</li>
+<li style="margin:4px 0;"><strong>"Légitime" is undefined.</strong> Legitimate by whose standard? If elections occur in 30% of the territory, are those officials "legitimate"?</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> The single most important article ... how this ends ... contains no enforceable endpoint. Open-ended rule by an unelected leader.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 24.1</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Tout manquement au principe de neutralité, d'impartialité ou aux disposition du présent pacte expose le contrevenant aux mesures et sanctions qui sont édictées par le conseil des ministres...</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> Any breach of the principles of neutrality, impartiality, or of the provisions of the present pact exposes the offender to measures and sanctions that are enacted by the Council of Ministers...</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">At least creates a sanctions provision</li>
+<li style="margin:4px 0;">References neutrality and impartiality as enforceable principles</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>The Council of Ministers sanctions violators. The Council of Ministers IS the violator.</strong> Fils-Aimé chairs the Council. If he violates the pact, he sanctions himself. This is self-adjudication</li>
+<li style="margin:4px 0;"><strong>"Conformément aux lois et règlements en vigueur"</strong> ... which laws? The constitution that isn't being followed? The penal code that the judiciary can't enforce?</li>
+<li style="margin:4px 0;"><strong>No external adjudicator.</strong> No court, no international body, no independent tribunal. Self-policing by the body being policed</li>
+<li style="margin:4px 0;"><strong>Contains a typo in the original:</strong> "maqnuemeent" for "manquement." The sanctions article can't spell "violation"</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> The sanctions article is a circular reference. The government sanctions the government for violating the government's rules. This is not accountability.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 25</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Le gouvernement et les partis signataires s'engagent à appliquer intégralement les dispositions du présent pacte...</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The government and the signatory parties commit to fully applying the provisions of the present pact...</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Mutual commitment (government AND parties)</li>
+<li style="margin:4px 0;">Calls on all organizations (political, economic, social, civil society) to support the electoral process</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>"S'engagent" (commit) is not enforceable.</strong> A political commitment without legal force. Haiti has signed many pacts. The April 2024 CARICOM accord was also a commitment. The CPT violated it within months</li>
+<li style="margin:4px 0;"><strong>No withdrawal clause.</strong> If a signatory decides the pact is being violated, can they withdraw? What happens then?</li>
+<li style="margin:4px 0;"><strong>No dispute resolution.</strong> If Fanmi Lavalas and PHTK disagree on implementation, who arbitrates? The PM? The nonexistent judiciary?</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> A pledge. Pledges are broken. There's no mechanism for when that happens.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 26</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Le comité de suivi est mise en place dès la signature du pacte.</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The monitoring committee is established upon the signing of the pact.</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Immediate implementation (not deferred)</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>It's been 2 days since signing (Feb 23) and the committee doesn't exist yet.</strong> Already behind schedule on a one-sentence article</li>
+<li style="margin:4px 0;"><strong>No composition timeline.</strong> "Dès" (from) signing, but Art. 21 requires PM consultation on membership. How long does that take?</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> One sentence. Already potentially violated.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h3 style="font-size:20px;font-weight:bold;">Article 27</h3>
+<blockquote style="border-left:4px solid #ccc;padding:10px 20px;margin:20px 0;color:#555;font-style:italic;"><em>Le présent pacte après publication est ouvert à la signature des organisations qui adhèrent à son contenu.</em></blockquote>
+<p style="margin:5px 0 15px 0;padding:8px 16px;background:#f0f4f8;border-left:4px solid #4a90d9;font-size:14px;color:#333;"><strong>English:</strong> The present pact, after publication, is open to signature by organizations that adhere to its content.</p>
+<p style="margin:10px 0;"><strong>What it does well:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Open architecture (new signatories can join)</li>
+<li style="margin:4px 0;">Could build legitimacy over time as more organizations sign</li>
+<li style="margin:4px 0;">Acknowledges the pact needs broader buy-in</li>
+</ul>
+<p style="margin:10px 0;"><strong>What it doesn't do:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>No mechanism for non-signatories to modify the pact.</strong> You can sign it as-is or stay out. No amendment process, no negotiation for new entrants</li>
+<li style="margin:4px 0;"><strong>Pitit Dessalines (Jean-Charles) and other opposition parties have no path to influence.</strong> Join as-is or be irrelevant. This is not inclusion, it's a take-it-or-leave-it offer</li>
+<li style="margin:4px 0;"><strong>No minimum signatory threshold</strong> for the pact to be considered legitimate</li>
+</ul>
+<p style="margin:10px 0;"><strong>Cold verdict:</strong> An open door that leads to a room where all the furniture is already arranged. Come in, but don't move anything.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h1 style="font-size:28px;font-weight:bold;">PART II: EEDTM EXTRACTION FORENSICS</h1>
+<h2 style="font-size:24px;font-weight:bold;">1. Theta Analysis: Who Captures What?</h2>
+<h3 style="font-size:20px;font-weight:bold;">Pre-Pacte State Capture</h3>
+<table style="border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;">
+<tr><th style="border:1px solid #ddd;padding:8px 12px;background:#f5f5f5;font-weight:bold;">Actor</th><th style="border:1px solid #ddd;padding:8px 12px;background:#f5f5f5;font-weight:bold;">Capture Mechanism</th><th style="border:1px solid #ddd;padding:8px 12px;background:#f5f5f5;font-weight:bold;">Estimated θ</th></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">BAM BAM families (Bigio, Apaid, Mevs, Brandt, Acra, Madsen)</td><td style="border:1px solid #ddd;padding:8px 12px;">Import monopolies, banking, real estate, port control</td><td style="border:1px solid #ddd;padding:8px 12px;">0.35-0.45 of GDP</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">International donors/NGOs</td><td style="border:1px solid #ddd;padding:8px 12px;">Aid flow control, consultant fees, procurement</td><td style="border:1px solid #ddd;padding:8px 12px;">0.25-0.30 of aid budget</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Political class</td><td style="border:1px solid #ddd;padding:8px 12px;">Customs skimming, contract kickbacks, land deals</td><td style="border:1px solid #ddd;padding:8px 12px;">0.10-0.15 of state revenue</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Gang networks</td><td style="border:1px solid #ddd;padding:8px 12px;">Kidnapping, extortion, road tolls, port theft</td><td style="border:1px solid #ddd;padding:8px 12px;">0.05-0.10 of urban economy</td></tr>
+</table>
+<p style="margin:10px 0;"><strong>Combined θ on Haitian state capacity: ~0.80-0.85.</strong> Consistent with EEDTM prediction.</p>
+<h3 style="font-size:20px;font-weight:bold;">Post-Pacte: What Changes?</h3>
+<p style="margin:10px 0;"><strong>Nothing.</strong> The Pacte National does not alter any extraction channel:</p>
+<table style="border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;">
+<tr><th style="border:1px solid #ddd;padding:8px 12px;background:#f5f5f5;font-weight:bold;">Extraction Channel</th><th style="border:1px solid #ddd;padding:8px 12px;background:#f5f5f5;font-weight:bold;">Pre-Pacte Status</th><th style="border:1px solid #ddd;padding:8px 12px;background:#f5f5f5;font-weight:bold;">Post-Pacte Status</th><th style="border:1px solid #ddd;padding:8px 12px;background:#f5f5f5;font-weight:bold;">Change</th></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Import monopolies (BAM BAM)</td><td style="border:1px solid #ddd;padding:8px 12px;">Unregulated</td><td style="border:1px solid #ddd;padding:8px 12px;">Unregulated</td><td style="border:1px solid #ddd;padding:8px 12px;">None</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Banking sector (BUH, Unibank, Sogebank)</td><td style="border:1px solid #ddd;padding:8px 12px;">Elite-controlled</td><td style="border:1px solid #ddd;padding:8px 12px;">PM sits on BUH board</td><td style="border:1px solid #ddd;padding:8px 12px;">Consolidated</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Customs revenue</td><td style="border:1px solid #ddd;padding:8px 12px;">Skimmed</td><td style="border:1px solid #ddd;padding:8px 12px;">No reform mentioned</td><td style="border:1px solid #ddd;padding:8px 12px;">None</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Aid flows</td><td style="border:1px solid #ddd;padding:8px 12px;">Donor-controlled</td><td style="border:1px solid #ddd;padding:8px 12px;">No reform mentioned</td><td style="border:1px solid #ddd;padding:8px 12px;">None</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Port control</td><td style="border:1px solid #ddd;padding:8px 12px;">Oligarch-operated</td><td style="border:1px solid #ddd;padding:8px 12px;">No reform mentioned</td><td style="border:1px solid #ddd;padding:8px 12px;">None</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Land tenure</td><td style="border:1px solid #ddd;padding:8px 12px;">Elite concentration</td><td style="border:1px solid #ddd;padding:8px 12px;">No land policy</td><td style="border:1px solid #ddd;padding:8px 12px;">None</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Gang taxation</td><td style="border:1px solid #ddd;padding:8px 12px;">~10% urban economy</td><td style="border:1px solid #ddd;padding:8px 12px;">"Security" articles (7-9)</td><td style="border:1px solid #ddd;padding:8px 12px;">Aspirational only</td></tr>
+</table>
+<p style="margin:10px 0;"><strong>Post-Pacte θ: ~0.85.</strong> Theta preserved. The Pacte changes the governance vehicle. It does not change the extraction rate.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h2 style="font-size:24px;font-weight:bold;">2. Resistance Ratchet: M1 → M2</h2>
+<p style="margin:10px 0;">The Pacte National is a textbook Resistance Ratchet operation:</p>
+<p style="margin:10px 0;"><strong>M1 (2024-2026): Transitional Presidential Council (CPT)</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">9-member body with factional representation</li>
+<li style="margin:4px 0;">Internal dysfunction: corruption allegations, bribery attempts, ouster votes</li>
+<li style="margin:4px 0;">Extraction mechanism: Each faction extracted through their appointed positions, customs, procurement</li>
+<li style="margin:4px 0;"><strong>M1 blocked:</strong> US withdrew support (visa sanctions), mandate expired, internal collapse</li>
+</ul>
+<p style="margin:10px 0;"><strong>M2 (2026-?): Sole Executive under Pacte National</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">One person replaces nine</li>
+<li style="margin:4px 0;">Private sector captures executive directly (no intermediary factions)</li>
+<li style="margin:4px 0;">Extraction mechanism: Direct policy control, appointment power, constitutional amendment authority</li>
+<li style="margin:4px 0;"><strong>Theta preserved:</strong> The same families benefit. The same port operators operate. The same banks bank. Only the governance wrapper changed</li>
+</ul>
+<p style="margin:10px 0;"><strong>Historical pattern (Haiti):</strong></p>
+<table style="border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;">
+<tr><th style="border:1px solid #ddd;padding:8px 12px;background:#f5f5f5;font-weight:bold;">Period</th><th style="border:1px solid #ddd;padding:8px 12px;background:#f5f5f5;font-weight:bold;">Mechanism (M)</th><th style="border:1px solid #ddd;padding:8px 12px;background:#f5f5f5;font-weight:bold;">Elite Capture Structure</th></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">1957-1986</td><td style="border:1px solid #ddd;padding:8px 12px;">Duvalier dictatorship</td><td style="border:1px solid #ddd;padding:8px 12px;">Direct kleptocracy</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">1986-1990</td><td style="border:1px solid #ddd;padding:8px 12px;">Military juntas</td><td style="border:1px solid #ddd;padding:8px 12px;">Military-elite alliance</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">1991-1994</td><td style="border:1px solid #ddd;padding:8px 12px;">Aristide/coup cycle</td><td style="border:1px solid #ddd;padding:8px 12px;">Populist threat → military restoration</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">1994-2004</td><td style="border:1px solid #ddd;padding:8px 12px;">Restored democracy</td><td style="border:1px solid #ddd;padding:8px 12px;">Electoral capture + donor dependency</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">2004-2011</td><td style="border:1px solid #ddd;padding:8px 12px;">MINUSTAH period</td><td style="border:1px solid #ddd;padding:8px 12px;">International + elite co-governance</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">2011-2021</td><td style="border:1px solid #ddd;padding:8px 12px;">PHTK dynasty</td><td style="border:1px solid #ddd;padding:8px 12px;">Electoral fraud + oligarch financing</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">2021-2024</td><td style="border:1px solid #ddd;padding:8px 12px;">Post-assassination vacuum</td><td style="border:1px solid #ddd;padding:8px 12px;">Gang expansion + interim governance</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">2024-2026</td><td style="border:1px solid #ddd;padding:8px 12px;">CPT (M1)</td><td style="border:1px solid #ddd;padding:8px 12px;">Factional capture, 9-way split</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;"><strong>2026-?</strong></td><td style="border:1px solid #ddd;padding:8px 12px;"><strong>Pacte National (M2)</strong></td><td style="border:1px solid #ddd;padding:8px 12px;"><strong>Direct private sector executive control</strong></td></tr>
+</table>
+<p style="margin:10px 0;"><strong>θ across all periods: ~0.80-0.85.</strong> The mechanism changes. The math doesn't.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h2 style="font-size:24px;font-weight:bold;">3. Phi (Φ) Analysis: Who Is the Financier?</h2>
+<p style="margin:10px 0;">Every extraction system has a financier capturing ~40% upstream. In the Pacte National framework:</p>
+<p style="margin:10px 0;"><strong>External Φ actors:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>US government:</strong> Enforces the arrangement (visa sanctions, naval deployments, Rubio backing). Captures geopolitical influence (blocking Chinese/Russian alternatives, controlling migration routes, maintaining military base access)</li>
+<li style="margin:4px 0;"><strong>International donors (USAID, EU, World Bank):</strong> Fund ~70% of Haitian government operations. Capture procurement contracts, consultant fees, "technical assistance" revenue</li>
+<li style="margin:4px 0;"><strong>UNSC/FRG contributing nations:</strong> Capture security contractor revenues, political influence, migration control</li>
+</ul>
+<p style="margin:10px 0;"><strong>Domestic Φ actors:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>Haitian banking sector (BUH, Unibank, Sogebank):</strong> Finance government operations, hold treasury bonds, process all state transactions. Fils-Aimé sits on BUH board</li>
+<li style="margin:4px 0;"><strong>Port operators:</strong> Control customs revenue flow (BAMSI terminal, private container operations)</li>
+</ul>
+<p style="margin:10px 0;"><strong>Φ on Pacte-enabled governance: ~0.40.</strong> Of every gourde that flows through the state, ~40 centimes are captured by financial intermediaries before reaching any public purpose. The Pacte doesn't address any of these channels.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h2 style="font-size:24px;font-weight:bold;">4. Gamma (Γ): Differential Targeting</h2>
+<p style="margin:10px 0;">Who does the Pacte protect vs. who does it expose?</p>
+<h3 style="font-size:20px;font-weight:bold;">Protected (Γ < 1.0, below-average extraction):</h3>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>Signatory political parties:</strong> Get campaign reimbursement (Art. 18), oversight committee seats (Art. 21), consultation rights</li>
+<li style="margin:4px 0;"><strong>Private sector:</strong> Direct executive representation, committee seats, no regulation</li>
+<li style="margin:4px 0;"><strong>Military/police leadership:</strong> Institutional reinforcement (Art. 7-8), no accountability mechanism</li>
+<li style="margin:4px 0;"><strong>Diaspora (partial):</strong> Voting rights (Art. 17) ... but only if implemented</li>
+</ul>
+<h3 style="font-size:20px;font-weight:bold;">Exposed (Γ > 1.0, above-average extraction):</h3>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>Urban poor / gang-territory residents:</strong> "Security" operations will be conducted in their neighborhoods. No civilian protection provisions, no rules of engagement, no compensation for collateral damage</li>
+<li style="margin:4px 0;"><strong>IDPs (1.4 million):</strong> One passing mention (Art. 10). No resettlement policy, no property restitution, no humanitarian framework</li>
+<li style="margin:4px 0;"><strong>Opposition parties (non-signatories):</strong> Excluded from oversight, no voice in constitutional reform, no path to influence</li>
+<li style="margin:4px 0;"><strong>Rural population (60%):</strong> One sentence (Art. 11). No agricultural policy, no land reform, no infrastructure plan</li>
+<li style="margin:4px 0;"><strong>TPS holders (350,000):</strong> Zero mention. The largest Haitian population facing imminent forced return, and the governance charter ignores them entirely</li>
+<li style="margin:4px 0;"><strong>Women:</strong> One minister position (Art. 3 mentions gender); no gender policy, no GBV framework, no reproductive health, no property rights</li>
+</ul>
+<p style="margin:10px 0;"><strong>Estimated Γ spread:</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Elite vs. urban poor: Γ ≈ 15-25x (elite benefits from governance, poor bears security operations)</li>
+<li style="margin:4px 0;">Signatory vs. non-signatory parties: Γ ≈ 3-5x (access to state resources vs. exclusion)</li>
+<li style="margin:4px 0;">Private sector vs. labor: Γ ≈ 8-12x (direct executive power vs. one unpaid committee seat)</li>
+</ul>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h2 style="font-size:24px;font-weight:bold;">5. PGSL Analysis: Where Is the Cycle?</h2>
+<p style="margin:10px 0;"><strong>Phase 1 (Privatize Gains):</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Private sector captures executive power directly (Fils-Aimé = Chamber of Commerce, BUH)</li>
+<li style="margin:4px 0;">Import monopolies, banking revenue, port operations continue unregulated</li>
+<li style="margin:4px 0;">Constitutional amendment authority (Art. 12) could reshape governance to permanently favor private interests</li>
+</ul>
+<p style="margin:10px 0;"><strong>Phase 2 (Socialize Losses):</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">Security costs borne by international community (FRG, UNSC resolution)</li>
+<li style="margin:4px 0;">Humanitarian crisis managed by donors and NGOs (not state)</li>
+<li style="margin:4px 0;">Gang violence costs borne by urban poor (displacement, death, economic destruction)</li>
+<li style="margin:4px 0;">Election costs funded by state budget (which is 70% donor-funded)</li>
+</ul>
+<p style="margin:10px 0;"><strong>Phase 3 (Keep Previous Gains):</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">No asset recovery provisions</li>
+<li style="margin:4px 0;">No anti-corruption retrospective</li>
+<li style="margin:4px 0;">No investigation of elite-gang financing</li>
+<li style="margin:4px 0;">No audit of CPT-era contracts</li>
+<li style="margin:4px 0;">BAM BAM commercial operations continue uninterrupted</li>
+</ul>
+<p style="margin:10px 0;"><strong>Phase 4 (Resume Extraction):</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;">New constitutional framework (Art. 12-15) could lock in favorable structures</li>
+<li style="margin:4px 0;">Campaign finance system (Art. 18) subsidizes oligarch-backed parties</li>
+<li style="margin:4px 0;">Oversight committee (Art. 19-21) is structurally impotent</li>
+<li style="margin:4px 0;">Open-ended mandate (Art. 24) with no accountability trigger</li>
+</ul>
+<p style="margin:10px 0;"><strong>PGSL verdict:</strong> The Pacte is a Phase 1 → Phase 4 accelerator. It formalizes private sector capture of the state while socializing all costs (security, humanitarian, electoral) to the international community and the Haitian poor.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h2 style="font-size:24px;font-weight:bold;">6. Double Extraction Risk</h2>
+<p style="margin:10px 0;">The Pacte creates conditions for Double Extraction:</p>
+<p style="margin:10px 0;"><strong>Phase 1 (Already complete):</strong> Decades of elite extraction have hollowed out state capacity, destroyed infrastructure, and displaced 12% of the population.</p>
+<p style="margin:10px 0;"><strong>Phase 2 (Enabled by Pacte):</strong></p>
+<ul style="margin:10px 0;padding-left:30px;">
+<li style="margin:4px 0;"><strong>Art. 11:</strong> "Recapitaliser les PME" ... with loans from elite-controlled banks? If rural SMEs must borrow from BUH/Unibank to rebuild what elite-financed gangs destroyed, this is textbook Double Extraction</li>
+<li style="margin:4px 0;"><strong>Art. 18:</strong> Campaign reimbursement through the Ministry of Finance. Parties must spend first, get reimbursed later. Only parties with elite backing can afford to front campaign costs. The state then reimburses the elite's own spending</li>
+<li style="margin:4px 0;"><strong>Art. 12-14:</strong> Constitutional changes pushed by an unelected private-sector PM, ratified through elections that the same PM organizes. If the new constitution favors private sector interests, the population is "buying back" governance that was stolen when the democratic process collapsed</li>
+</ul>
+<p style="margin:10px 0;"><strong>Double Extraction θ potential:</strong> If implemented as written, the Pacte could achieve θ > 1.00 on state capacity ... the elite captures more value from the reconstruction than was destroyed, because reconstruction financing itself becomes an extraction channel.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h2 style="font-size:24px;font-weight:bold;">7. DCR Analysis: What Is Being Destroyed?</h2>
+<table style="border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;">
+<tr><th style="border:1px solid #ddd;padding:8px 12px;background:#f5f5f5;font-weight:bold;">Value Destroyed</th><th style="border:1px solid #ddd;padding:8px 12px;background:#f5f5f5;font-weight:bold;">Mechanism</th><th style="border:1px solid #ddd;padding:8px 12px;background:#f5f5f5;font-weight:bold;">DCR Assessment</th></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Democratic legitimacy</td><td style="border:1px solid #ddd;padding:8px 12px;">Unelected PM with plenary power</td><td style="border:1px solid #ddd;padding:8px 12px;">High (legitimacy destroyed, no capture)</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Constitutional integrity</td><td style="border:1px solid #ddd;padding:8px 12px;">Art. 12-14 amendment by non-constitutional means</td><td style="border:1px solid #ddd;padding:8px 12px;">High (constitution eroded)</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Opposition political space</td><td style="border:1px solid #ddd;padding:8px 12px;">Non-signatories excluded</td><td style="border:1px solid #ddd;padding:8px 12px;">Medium (opposition capacity reduced)</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Judicial independence</td><td style="border:1px solid #ddd;padding:8px 12px;">No judicial provisions whatsoever</td><td style="border:1px solid #ddd;padding:8px 12px;">Already destroyed, Pacte doesn't rebuild</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Civil society autonomy</td><td style="border:1px solid #ddd;padding:8px 12px;">Oversight committee "bénévole" and toothless</td><td style="border:1px solid #ddd;padding:8px 12px;">Medium (co-opted into legitimizing framework)</td></tr>
+</table>
+<p style="margin:10px 0;"><strong>Overall DCR:</strong> Moderate-high. The Pacte destroys significant governance value (democracy, rule of law, opposition space) while capturing state power for the private sector. Unlike Tulsa (DCR = ∞), this isn't pure destruction ... it's efficient extraction of governance capacity with manageable waste.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h2 style="font-size:24px;font-weight:bold;">8. What the Pacte Does NOT Mention</h2>
+<table style="border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;">
+<tr><th style="border:1px solid #ddd;padding:8px 12px;background:#f5f5f5;font-weight:bold;">Absent Topic</th><th style="border:1px solid #ddd;padding:8px 12px;background:#f5f5f5;font-weight:bold;">EEDTM Significance</th></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Oligarchy / elite families</td><td style="border:1px solid #ddd;padding:8px 12px;">No accountability for extraction actors</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">1825 French indemnity</td><td style="border:1px solid #ddd;padding:8px 12px;">No historical reparations framework</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Land reform</td><td style="border:1px solid #ddd;padding:8px 12px;">No disruption of elite land concentration</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Customs reform</td><td style="border:1px solid #ddd;padding:8px 12px;">No disruption of import monopoly extraction</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Banking regulation</td><td style="border:1px solid #ddd;padding:8px 12px;">No disruption of financial sector extraction</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Anti-corruption investigation</td><td style="border:1px solid #ddd;padding:8px 12px;">No retrospective accountability</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">TPS holders (350,000)</td><td style="border:1px solid #ddd;padding:8px 12px;">Largest diaspora crisis ignored</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Gang financing by elites</td><td style="border:1px solid #ddd;padding:8px 12px;">UN-documented nexus unaddressed</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Minimum wage / labor rights</td><td style="border:1px solid #ddd;padding:8px 12px;">No labor protection</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Environmental policy</td><td style="border:1px solid #ddd;padding:8px 12px;">No climate/deforestation response</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Healthcare</td><td style="border:1px solid #ddd;padding:8px 12px;">No health system provision</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Education</td><td style="border:1px solid #ddd;padding:8px 12px;">No education policy</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Gender-based violence</td><td style="border:1px solid #ddd;padding:8px 12px;">No GBV framework</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Press freedom</td><td style="border:1px solid #ddd;padding:8px 12px;">No media protection</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;">Judicial reform</td><td style="border:1px solid #ddd;padding:8px 12px;">No rule of law restoration</td></tr>
+</table>
+<p style="margin:10px 0;"><strong>Every item on this list is a maintained extraction channel.</strong> The Pacte's silence is its most important feature. What it doesn't say reveals what it protects.</p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<h1 style="font-size:28px;font-weight:bold;">PART III: VERDICT</h1>
+<h2 style="font-size:24px;font-weight:bold;">The Pacte National Through EEDTM</h2>
+<table style="border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;">
+<tr><th style="border:1px solid #ddd;padding:8px 12px;background:#f5f5f5;font-weight:bold;">EEDTM Metric</th><th style="border:1px solid #ddd;padding:8px 12px;background:#f5f5f5;font-weight:bold;">Finding</th></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;"><strong>θ (Theta)</strong></td><td style="border:1px solid #ddd;padding:8px 12px;">~0.85 preserved. No extraction channel disrupted</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;"><strong>Γ (Gamma)</strong></td><td style="border:1px solid #ddd;padding:8px 12px;">15-25x differential. Elite protected, poor exposed to security operations</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;"><strong>Φ (Phi)</strong></td><td style="border:1px solid #ddd;padding:8px 12px;">~0.40 upstream capture by banks, donors, US government intact</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;"><strong>DCR</strong></td><td style="border:1px solid #ddd;padding:8px 12px;">Moderate-high. Democracy and rule of law destroyed; state capacity captured</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;"><strong>Resistance Ratchet</strong></td><td style="border:1px solid #ddd;padding:8px 12px;">Confirmed. CPT (M1) → Sole Executive (M2). Theta preserved</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;"><strong>PGSL</strong></td><td style="border:1px solid #ddd;padding:8px 12px;">Phase 1-4 complete in single document. Gains privatized, losses socialized</td></tr>
+<tr><td style="border:1px solid #ddd;padding:8px 12px;"><strong>Double Extraction</strong></td><td style="border:1px solid #ddd;padding:8px 12px;">Risk present in Art. 11 (SME loans), Art. 18 (campaign finance), Art. 12-14 (constitutional capture)</td></tr>
+</table>
+<h2 style="font-size:24px;font-weight:bold;">One-Line Summary</h2>
+<p style="margin:10px 0;"><strong>The Pacte National is a Resistance Ratchet document that replaces a failed multi-party extraction mechanism (CPT) with a more efficient single-actor extraction mechanism (sole executive), while preserving Theta at ~0.85 and creating new Double Extraction channels through constitutional amendment authority and state-subsidized campaign finance.</strong></p>
+<hr style="border:none;border-top:1px solid #ccc;margin:30px 0;">
+<p style="margin:10px 0;"><em>Wesley Bertil | BARSS Research Division | February 25, 2026</em></p>
+<p style="margin:10px 0;"><em>Framework: EEDTM | Source: Haiti_Pacte_National_2026-02-23_Full_Text</em></p>
+<p style="margin:10px 0;"><em>Cross-reference: Fils_Aime_PM_Intelligence_Profile</em></p>
+</body>
+</html>

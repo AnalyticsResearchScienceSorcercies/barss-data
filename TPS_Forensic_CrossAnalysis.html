@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPS Forensic Cross-Analysis | BARSS Research</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #fafafa;
+        }
+        h1 {
+            font-size: 2.2em;
+            border-bottom: 4px solid #8B0000;
+            padding-bottom: 12px;
+            margin-bottom: 8px;
+        }
+        h2 {
+            font-size: 1.5em;
+            margin-top: 45px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 8px;
+        }
+        h3 {
+            font-size: 1.2em;
+            margin-top: 30px;
+            color: #444;
+        }
+        .subtitle { font-size: 1.1em; color: #555; font-style: italic; }
+        .meta { font-size: 0.9em; color: #666; margin-bottom: 30px; }
+
+        .narrative {
+            background: #fff;
+            border-left: 4px solid #8B0000;
+            padding: 20px 25px;
+            margin: 25px 0;
+            font-size: 1.05em;
+        }
+        .narrative p { margin: 12px 0; }
+        .narrative strong { color: #8B0000; }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .stat-box {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 18px;
+            text-align: center;
+        }
+        .stat-box .num {
+            font-size: 2.2em;
+            font-weight: bold;
+            display: block;
+            color: #1a1a1a;
+        }
+        .stat-box .lbl { font-size: 0.85em; color: #666; }
+        .stat-box.bad { border-color: #8B0000; background: #fef5f5; }
+        .stat-box.good { border-color: #228B22; background: #f5fef5; }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .comparison-box {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 15px;
+        }
+        .comparison-box h4 {
+            margin: 0 0 10px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* SORTABLE TABLES */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+            background: #fff;
+            border: 1px solid #ddd;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88em;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 10px;
+            text-align: left;
+            white-space: nowrap;
+        }
+        th {
+            background: #2a2a2a;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            position: sticky;
+            top: 0;
+        }
+        th:hover { background: #444; }
+        th.sort-asc::after { content: ' ▲'; font-size: 0.7em; }
+        th.sort-desc::after { content: ' ▼'; font-size: 0.7em; }
+        th.sort-secondary::after { content: ' ◆'; font-size: 0.6em; color: #888; }
+        tr:nth-child(even) { background: #f8f8f8; }
+        tr:hover { background: #f0f0f0; }
+
+        .grade-A { color: #228B22; font-weight: bold; }
+        .grade-B { color: #3CB371; font-weight: bold; }
+        .grade-C { color: #DAA520; font-weight: bold; }
+        .grade-D { color: #CD853F; font-weight: bold; }
+        .grade-F { color: #8B0000; font-weight: bold; }
+
+        .pct-bad { color: #8B0000; }
+        .pct-good { color: #228B22; }
+
+        .nav {
+            background: #fff;
+            padding: 15px;
+            margin-bottom: 30px;
+            border: 1px solid #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav a {
+            margin-right: 12px;
+            color: #0066cc;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        .nav a:hover { text-decoration: underline; }
+
+        .sort-help {
+            font-size: 0.8em;
+            color: #666;
+            background: #f5f5f5;
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .footnote {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+        }
+
+        @media print {
+            .nav { display: none; }
+            body { font-size: 10pt; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>TPS FORENSIC CROSS-ANALYSIS</h1>
+<p class="subtitle">17 Target Counties × TPS Nationalities × 693,440 ICE Detention Records</p>
+<p class="meta">
+    Data: ICE FOIA Release (Deportation Data Project) |
+    Analysis: BARSS Research |
+    Generated: February 02, 2026 19:42
+</p>
+
+<nav class="nav">
+    <strong>Navigate:</strong>
+    <a href="#summary">Summary</a>
+    <a href="#tps-nations">TPS Nations</a>
+    <a href="#counties">17 Counties</a>
+    <a href="#cross-nation-county">Nation × County</a>
+    <a href="#cross-crim">Criminality × Nation</a>
+    <a href="#cross-release">Release × Nation</a>
+    <a href="#cross-crim-release">Crim × Release</a>
+    <a href="#time-series">Time Series</a>
+    <a href="#comparison">TPS vs Non-TPS</a>
+    <a href="#facilities">Top Facilities</a>
+</nav>
+
+<div class="sort-help">
+    <strong>Table Sorting:</strong> Click any column header to sort. Click again to reverse.
+    <strong>Hold Shift + Click</strong> for multi-column sorting.
+    ▲ = ascending, ▼ = descending, ◆ = secondary sort column.
+</div>
+
+<!-- ================================================================== -->
+<!-- EXECUTIVE SUMMARY -->
+<!-- ================================================================== -->
+
+<section id="summary">
+    <h2>The Numbers Don't Lie... But They Do Embarrass</h2>
+
+    <div class="narrative">
+        <p>
+            ICE detained <strong>693,440</strong> people during this period.
+            Of those, <strong>185,422</strong> were nationals of TPS-designated countries...
+            countries the U.S. government has officially declared too dangerous to deport people to.
+        </p>
+        <p>
+            The administration claims they're targeting "the worst of the worst."
+            The data shows <strong>57.1%</strong> of TPS nationals detained had
+            <strong>no criminal conviction whatsoever</strong>.
+        </p>
+        <p>
+            Of all TPS nationals detained, only <strong>59.4%</strong> were actually removed.
+            The remaining <strong>40.6%</strong> were released...
+            after an average of <strong>82.4 days</strong> in detention.
+        </p>
+        <p>
+            Total cost for TPS national detentions: <strong>$2,491,452,516</strong>.
+            Cost per successful removal: <strong>$22,636</strong>.
+            Money spent on people who were ultimately released: <strong>$1,012,546,447</strong>.
+        </p>
+    </div>
+
+    <div class="stat-grid">
+        <div class="stat-box">
+            <span class="num">185,422</span>
+            <span class="lbl">TPS Nationals Detained</span>
+        </div>
+        <div class="stat-box bad">
+            <span class="num">57.1%</span>
+            <span class="lbl">No Criminal Conviction</span>
+        </div>
+        <div class="stat-box bad">
+            <span class="num">40.6%</span>
+            <span class="lbl">Released (Not Removed)</span>
+        </div>
+        <div class="stat-box bad">
+            <span class="num">$1,012,546,447</span>
+            <span class="lbl">Spent on Released</span>
+        </div>
+    </div>
+
+    <h3>TPS vs Everyone Else</h3>
+    <div class="comparison">
+        <div class="comparison-box">
+            <h4>TPS Nationals (185,422)</h4>
+            <p>Removal Rate: <strong>59.4%</strong></p>
+            <p>No Conviction: <strong>57.1%</strong></p>
+            <p>Cost/Removal: <strong>$22,636</strong></p>
+            <p>Grade: <strong class="grade-B">B</strong></p>
+        </div>
+        <div class="comparison-box">
+            <h4>Non-TPS Nationals (508,018)</h4>
+            <p>Removal Rate: <strong>66.1%</strong></p>
+            <p>No Conviction: <strong>59.1%</strong></p>
+            <p>Cost/Removal: <strong>$18,198</strong></p>
+            <p>Grade: <strong class="grade-A">A</strong></p>
+        </div>
+    </div>
+
+    <div class="narrative">
+        <p>
+            So TPS nationals... people from countries we've officially declared unsafe...
+            have a <strong>lower removal rate</strong> (59.4% vs 66.1%)
+            and <strong>higher costs per removal</strong> ($22,636 vs $18,198).
+        </p>
+        <p>
+            Either TPS protection is working (legally blocking removals), or we're spending
+            enormous resources detaining people we fundamentally cannot deport. Either way,
+            the "enforcement" narrative collapses under its own data.
+        </p>
+    </div>
+</section>
+
+<script>
+// Multi-column sortable tables
+class TableSorter {
+    constructor(tableId) {
+        this.table = document.getElementById(tableId);
+        if (!this.table) return;
+        this.tbody = this.table.querySelector('tbody');
+        this.headers = this.table.querySelectorAll('th');
+        this.sortState = []; // Array of {col, dir} for multi-sort
+
+        this.headers.forEach((th, i) => {
+            th.addEventListener('click', (e) => this.handleClick(i, e.shiftKey));
+        });
+    }
+
+    handleClick(colIndex, isShift) {
+        // Find if this column is already in sort state
+        const existingIdx = this.sortState.findIndex(s => s.col === colIndex);
+
+        if (isShift) {
+            // Multi-column sort
+            if (existingIdx >= 0) {
+                // Toggle direction
+                this.sortState[existingIdx].dir = this.sortState[existingIdx].dir === 'asc' ? 'desc' : 'asc';
+            } else {
+                // Add to sort
+                this.sortState.push({col: colIndex, dir: 'asc'});
+            }
+        } else {
+            // Single column sort
+            if (existingIdx >= 0 && this.sortState.length === 1) {
+                // Toggle direction
+                this.sortState[0].dir = this.sortState[0].dir === 'asc' ? 'desc' : 'asc';
+            } else {
+                // Reset to single column
+                this.sortState = [{col: colIndex, dir: 'asc'}];
+            }
+        }
+
+        this.sort();
+        this.updateHeaders();
+    }
+
+    parseValue(text) {
+        // Remove $, %, commas
+        const cleaned = text.replace(/[$,%,]/g, '').trim();
+        const num = parseFloat(cleaned);
+        return isNaN(num) ? text.toLowerCase() : num;
+    }
+
+    sort() {
+        const rows = Array.from(this.tbody.querySelectorAll('tr'));
+
+        rows.sort((a, b) => {
+            for (const {col, dir} of this.sortState) {
+                const aVal = this.parseValue(a.cells[col].textContent);
+                const bVal = this.parseValue(b.cells[col].textContent);
+
+                let cmp = 0;
+                if (typeof aVal === 'number' && typeof bVal === 'number') {
+                    cmp = aVal - bVal;
+                } else {
+                    cmp = String(aVal).localeCompare(String(bVal));
+                }
+
+                if (cmp !== 0) {
+                    return dir === 'asc' ? cmp : -cmp;
+                }
+            }
+            return 0;
+        });
+
+        rows.forEach(row => this.tbody.appendChild(row));
+    }
+
+    updateHeaders() {
+        this.headers.forEach((th, i) => {
+            th.classList.remove('sort-asc', 'sort-desc', 'sort-secondary');
+            const sortIdx = this.sortState.findIndex(s => s.col === i);
+            if (sortIdx >= 0) {
+                if (sortIdx === 0) {
+                    th.classList.add(this.sortState[0].dir === 'asc' ? 'sort-asc' : 'sort-desc');
+                } else {
+                    th.classList.add('sort-secondary');
+                }
+            }
+        });
+    }
+}
+
+// Initialize all tables after DOM loads
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('table[id]').forEach(table => {
+        new TableSorter(table.id);
+    });
+});
+</script>
+
+<section id="tps-nations">
+    <h2>TPS Nations Breakdown</h2>
+    <p>All TPS-designated nationalities, their deadlines, and detention outcomes.</p>
+<div class="table-wrapper"><table id="tbl-tps-nations"><thead><tr><th>Nation</th><th>Detentions</th><th>TPS Deadline</th><th>Status</th><th>Est. Holders</th><th>Removed</th><th>Removal %</th><th>No Conv.</th><th>No Conv %</th><th>Avg Days</th><th>Cost/Removal</th><th>Grade</th></tr></thead><tbody><tr><td>HONDURAS</td><td>70,395</td><td>2025-07-05</td><td>TERMINATED</td><td>77,000</td><td>58,248</td><td class="">82.7%</td><td>29,133</td><td class="">41.4%</td><td>60.1</td><td>$11,928</td><td class="grade-A">A</td></tr><tr><td>VENEZUELA</td><td>47,594</td><td>2025-09-10</td><td>EXTENDED</td><td>472,000</td><td>9,680</td><td class="pct-bad">20.3%</td><td>39,988</td><td class="pct-bad">84.0%</td><td>89.4</td><td>$72,357</td><td class="grade-D">D</td></tr><tr><td>EL SALVADOR</td><td>32,235</td><td>2025-03-09</td><td>TERMINATED</td><td>232,000</td><td>25,303</td><td class="">78.5%</td><td>12,633</td><td class="">39.2%</td><td>93.8</td><td>$19,226</td><td class="grade-A">A</td></tr><tr><td>NICARAGUA</td><td>23,523</td><td>2025-07-05</td><td>TERMINATED</td><td>4,800</td><td>12,878</td><td class="">54.7%</td><td>15,394</td><td class="pct-bad">65.4%</td><td>97.1</td><td>$29,132</td><td class="grade-B">B</td></tr><tr><td>HAITI</td><td>6,344</td><td>2025-08-03</td><td>LITIGATION</td><td>309,000</td><td>2,827</td><td class="pct-bad">44.6%</td><td>4,081</td><td class="pct-bad">64.3%</td><td>136.4</td><td>$48,254</td><td class="grade-C">C</td></tr><tr><td>NEPAL</td><td>2,078</td><td>2025-06-24</td><td>TERMINATED</td><td>14,800</td><td>710</td><td class="pct-bad">34.2%</td><td>2,004</td><td class="pct-bad">96.4%</td><td>111.3</td><td>$51,012</td><td class="grade-C">C</td></tr><tr><td>SUDAN</td><td>1,242</td><td>2025-10-19</td><td>EXTENDED</td><td>1,900</td><td>0</td><td class="pct-bad">0.0%</td><td>1,153</td><td class="pct-bad">92.8%</td><td>80.9</td><td>$0</td><td class="">N/A</td></tr><tr><td>SYRIA</td><td>789</td><td>2025-09-30</td><td>EXTENDED</td><td>7,200</td><td>125</td><td class="pct-bad">15.8%</td><td>678</td><td class="pct-bad">85.9%</td><td>141.3</td><td>$136,832</td><td class="grade-F">F</td></tr><tr><td>SOMALIA</td><td>607</td><td>2025-09-17</td><td>EXTENDED</td><td>500</td><td>145</td><td class="pct-bad">23.9%</td><td>431</td><td class="pct-bad">71.0%</td><td>193.1</td><td>$113,603</td><td class="grade-F">F</td></tr><tr><td>YEMEN</td><td>329</td><td>2025-09-03</td><td>EXTENDED</td><td>2,150</td><td>119</td><td class="pct-bad">36.2%</td><td>277</td><td class="pct-bad">84.2%</td><td>225.6</td><td>$81,792</td><td class="grade-F">F</td></tr><tr><td>UKRAINE</td><td>248</td><td>2025-10-19</td><td>EXTENDED</td><td>103,000</td><td>24</td><td class="pct-bad">9.7%</td><td>155</td><td class="pct-bad">62.5%</td><td>116.0</td><td>$165,501</td><td class="grade-F">F</td></tr><tr><td>SOUTH SUDAN</td><td>38</td><td>2025-11-03</td><td>EXTENDED</td><td>80</td><td>6</td><td class="pct-bad">15.8%</td><td>2</td><td class="">5.3%</td><td>162.6</td><td>$169,535</td><td class="grade-F">F</td></tr></tbody></table></div>
+    <div class="narrative">
+        <p><strong>HAITI:</strong> 6,344 detained. 64.3% had no conviction.
+        Only 44.6% removed. $48,254 per removal.
+        TPS deadline 2025-08-03 (currently in litigation after Judge Reyes ruling).</p>
+    </div>
+    </section>
+<section id="counties">
+    <h2>17 Target Counties</h2>
+    <p>The counties with highest TPS populations in FL, NY, NJ, and MA.</p>
+<div class="table-wrapper"><table id="tbl-counties"><thead><tr><th>County</th><th>State</th><th>Scope</th><th>TPS Pop Est.</th><th>Detentions</th><th>Removed</th><th>Removal %</th><th>No Conv %</th><th>Avg Days</th><th>Cost/Removal</th><th>Grade</th></tr></thead><tbody><tr><td>BROWARD (ALL)</td><td>FL</td><td>ALL</td><td>44,872</td><td>6,787</td><td>4,746</td><td class="">69.9%</td><td class="pct-bad">61.0%</td><td>90.5</td><td>$21,158</td><td class="grade-B">B</td></tr><tr><td>BROWARD (TPS)</td><td>FL</td><td>TPS_ONLY</td><td>44,872</td><td>1,542</td><td>776</td><td class="">50.3%</td><td class="pct-bad">61.3%</td><td>108.5</td><td>$35,155</td><td class="grade-B">B</td></tr><tr><td>MIAMI-DADE (ALL)</td><td>FL</td><td>ALL</td><td>39,184</td><td>20,308</td><td>15,762</td><td class="">77.6%</td><td class="">20.9%</td><td>93.2</td><td>$19,535</td><td class="grade-A">A</td></tr><tr><td>MIAMI-DADE (TPS)</td><td>FL</td><td>TPS_ONLY</td><td>39,184</td><td>4,784</td><td>3,320</td><td class="">69.4%</td><td class="">21.7%</td><td>116.3</td><td>$26,919</td><td class="grade-B">B</td></tr><tr><td>PALM BEACH (ALL)</td><td>FL</td><td>ALL</td><td>32,232</td><td>22</td><td>13</td><td class="">59.1%</td><td class="">18.2%</td><td>353.2</td><td>$76,043</td><td class="grade-D">D</td></tr><tr><td>PALM BEACH (TPS)</td><td>FL</td><td>TPS_ONLY</td><td>32,232</td><td>9</td><td>6</td><td class="">66.7%</td><td class="">33.3%</td><td>294.7</td><td>$48,517</td><td class="grade-C">C</td></tr><tr><td>ORANGE (ALL)</td><td>FL</td><td>ALL</td><td>8,532</td><td>937</td><td>561</td><td class="">59.9%</td><td class="">15.8%</td><td>106.6</td><td>$28,634</td><td class="grade-B">B</td></tr><tr><td>ORANGE (TPS)</td><td>FL</td><td>TPS_ONLY</td><td>8,532</td><td>249</td><td>108</td><td class="pct-bad">43.4%</td><td class="">5.6%</td><td>113.6</td><td>$40,172</td><td class="grade-C">C</td></tr><tr><td>NASSAU (ALL)</td><td>NY</td><td>ALL</td><td>8,008</td><td>315</td><td>290</td><td class="">92.1%</td><td class="pct-bad">76.8%</td><td>314.3</td><td>$55,317</td><td class="grade-C">C</td></tr><tr><td>NASSAU (TPS)</td><td>NY</td><td>TPS_ONLY</td><td>8,008</td><td>34</td><td>24</td><td class="">70.6%</td><td class="">20.6%</td><td>183.6</td><td>$39,049</td><td class="grade-B">B</td></tr><tr><td>ESSEX_NJ (ALL)</td><td>NJ</td><td>ALL</td><td>8,748</td><td>60</td><td>53</td><td class="">88.3%</td><td class="pct-bad">88.3%</td><td>388.9</td><td>$67,659</td><td class="grade-D">D</td></tr><tr><td>ESSEX_NJ (TPS)</td><td>NJ</td><td>TPS_ONLY</td><td>8,748</td><td>3</td><td>1</td><td class="pct-bad">33.3%</td><td class="">33.3%</td><td>269.5</td><td>$88,746</td><td class="grade-F">F</td></tr><tr><td>BERGEN (ALL)</td><td>NJ</td><td>ALL</td><td>5,481</td><td>1</td><td>0</td><td class="pct-bad">0.0%</td><td class="">0.0%</td><td>38.0</td><td>$0</td><td class="">N/A</td></tr><tr><td>HUDSON (ALL)</td><td>NJ</td><td>ALL</td><td>4,617</td><td>3</td><td>2</td><td class="">66.7%</td><td class="">33.3%</td><td>80.3</td><td>$19,840</td><td class="grade-A">A</td></tr><tr><td>SUFFOLK_MA (ALL)</td><td>MA</td><td>ALL</td><td>9,558</td><td>1,354</td><td>1,201</td><td class="">88.7%</td><td class="">37.7%</td><td>57.5</td><td>$10,541</td><td class="grade-A">A</td></tr><tr><td>SUFFOLK_MA (TPS)</td><td>MA</td><td>TPS_ONLY</td><td>9,558</td><td>166</td><td>136</td><td class="">81.9%</td><td class="">25.3%</td><td>88.0</td><td>$16,937</td><td class="grade-A">A</td></tr><tr><td>NORFOLK (ALL)</td><td>MA</td><td>ALL</td><td>2,484</td><td>2,110</td><td>1,559</td><td class="">73.9%</td><td class="">23.1%</td><td>100.2</td><td>$21,688</td><td class="grade-B">B</td></tr><tr><td>NORFOLK (TPS)</td><td>MA</td><td>TPS_ONLY</td><td>2,484</td><td>302</td><td>173</td><td class="">57.3%</td><td class="">17.5%</td><td>139.6</td><td>$37,455</td><td class="grade-B">B</td></tr></tbody></table></div></section>
+<section id="cross-nation-county">
+    <h2>Cross-Analysis: TPS Nation × Target County</h2>
+    <p>Every combination of TPS nationality and target county with sufficient data.</p>
+<div class="table-wrapper"><table id="tbl-nation-county"><thead><tr><th>Combination</th><th>Detentions</th><th>Removed</th><th>Removal %</th><th>Convicted</th><th>No Conv %</th><th>Avg Days</th><th>Cost/Removal</th><th>Wasted $</th><th>Grade</th></tr></thead><tbody><tr><td>HONDURAS × MIAMI-DADE</td><td>1,740</td><td>1,409</td><td class="">81.0%</td><td>1,089</td><td class="">10.2%</td><td>69.1</td><td>$13,974</td><td>$3,745,501</td><td class="grade-A">A</td></tr><tr><td>HAITI × MIAMI-DADE</td><td>1,427</td><td>963</td><td class="">67.5%</td><td>761</td><td class="">38.3%</td><td>178.0</td><td>$40,602</td><td>$12,713,589</td><td class="grade-C">C</td></tr><tr><td>NICARAGUA × MIAMI-DADE</td><td>715</td><td>460</td><td class="">64.3%</td><td>277</td><td class="">12.6%</td><td>124.4</td><td>$31,848</td><td>$5,224,789</td><td class="grade-B">B</td></tr><tr><td>HAITI × BROWARD</td><td>517</td><td>251</td><td class="pct-bad">48.5%</td><td>26</td><td class="pct-bad">88.4%</td><td>119.1</td><td>$40,314</td><td>$5,206,155</td><td class="grade-C">C</td></tr><tr><td>VENEZUELA × MIAMI-DADE</td><td>483</td><td>174</td><td class="pct-bad">36.0%</td><td>189</td><td class="">38.5%</td><td>100.7</td><td>$46,002</td><td>$5,120,760</td><td class="grade-C">C</td></tr><tr><td>EL SALVADOR × MIAMI-DADE</td><td>390</td><td>312</td><td class="">80.0%</td><td>258</td><td class="">7.9%</td><td>118.0</td><td>$24,028</td><td>$1,499,369</td><td class="grade-B">B</td></tr><tr><td>HONDURAS × BROWARD</td><td>376</td><td>283</td><td class="">75.3%</td><td>146</td><td class="">27.9%</td><td>75.4</td><td>$16,490</td><td>$1,154,257</td><td class="grade-A">A</td></tr><tr><td>VENEZUELA × BROWARD</td><td>355</td><td>43</td><td class="pct-bad">12.1%</td><td>31</td><td class="pct-bad">77.2%</td><td>115.0</td><td>$156,322</td><td>$5,907,642</td><td class="grade-F">F</td></tr><tr><td>NICARAGUA × BROWARD</td><td>183</td><td>131</td><td class="">71.6%</td><td>25</td><td class="">36.1%</td><td>142.1</td><td>$32,691</td><td>$1,216,898</td><td class="grade-B">B</td></tr><tr><td>EL SALVADOR × NORFOLK</td><td>103</td><td>68</td><td class="">66.0%</td><td>64</td><td class="">3.9%</td><td>142.8</td><td>$32,504</td><td>$751,060</td><td class="grade-B">B</td></tr><tr><td>EL SALVADOR × ORANGE</td><td>93</td><td>51</td><td class="">54.8%</td><td>83</td><td class="">1.1%</td><td>179.8</td><td>$47,009</td><td>$1,082,728</td><td class="grade-C">C</td></tr><tr><td>EL SALVADOR × BROWARD</td><td>88</td><td>65</td><td class="">73.9%</td><td>30</td><td class="">26.1%</td><td>81.9</td><td>$18,258</td><td>$310,186</td><td class="grade-A">A</td></tr><tr><td>HONDURAS × NORFOLK</td><td>88</td><td>67</td><td class="">76.1%</td><td>49</td><td class="">11.4%</td><td>102.0</td><td>$21,065</td><td>$336,807</td><td class="grade-B">B</td></tr><tr><td>HONDURAS × ORANGE</td><td>75</td><td>47</td><td class="">62.7%</td><td>59</td><td class="">2.7%</td><td>87.6</td><td>$22,399</td><td>$393,035</td><td class="grade-B">B</td></tr><tr><td>HONDURAS × SUFFOLK_MA</td><td>73</td><td>72</td><td class="">98.6%</td><td>31</td><td class="">32.9%</td><td>62.7</td><td>$10,467</td><td>$10,323</td><td class="grade-A">A</td></tr><tr><td>HAITI × NORFOLK</td><td>69</td><td>25</td><td class="pct-bad">36.2%</td><td>18</td><td class="">36.2%</td><td>170.4</td><td>$69,594</td><td>$1,109,474</td><td class="grade-D">D</td></tr><tr><td>EL SALVADOR × SUFFOLK_MA</td><td>58</td><td>48</td><td class="">82.8%</td><td>25</td><td class="">24.1%</td><td>92.2</td><td>$17,717</td><td>$146,624</td><td class="grade-A">A</td></tr><tr><td>VENEZUELA × ORANGE</td><td>44</td><td>2</td><td class="pct-bad">4.5%</td><td>9</td><td class="">11.4%</td><td>67.7</td><td>$245,246</td><td>$468,197</td><td class="grade-F">F</td></tr><tr><td>VENEZUELA × NORFOLK</td><td>25</td><td>2</td><td class="pct-bad">8.0%</td><td>2</td><td class="">24.0%</td><td>171.1</td><td>$352,186</td><td>$648,023</td><td class="grade-F">F</td></tr><tr><td>NICARAGUA × ORANGE</td><td>19</td><td>7</td><td class="pct-bad">36.8%</td><td>2</td><td class="">10.5%</td><td>95.1</td><td>$42,503</td><td>$187,909</td><td class="grade-C">C</td></tr><tr><td>HAITI × SUFFOLK_MA</td><td>18</td><td>7</td><td class="pct-bad">38.9%</td><td>4</td><td class="">5.6%</td><td>140.2</td><td>$42,856</td><td>$183,329</td><td class="grade-C">C</td></tr><tr><td>UKRAINE × MIAMI-DADE</td><td>16</td><td>0</td><td class="pct-bad">0.0%</td><td>6</td><td class="">25.0%</td><td>94.5</td><td>$0</td><td>$217,832</td><td class="">N/A</td></tr><tr><td>HAITI × ORANGE</td><td>15</td><td>1</td><td class="pct-bad">6.7%</td><td>5</td><td class="">6.7%</td><td>40.6</td><td>$100,272</td><td>$93,587</td><td class="grade-F">F</td></tr><tr><td>NICARAGUA × NORFOLK</td><td>13</td><td>9</td><td class="">69.2%</td><td>4</td><td class="">46.2%</td><td>152.3</td><td>$36,223</td><td>$100,310</td><td class="grade-B">B</td></tr><tr><td>EL SALVADOR × NASSAU</td><td>12</td><td>7</td><td class="">58.3%</td><td>12</td><td class="">0.0%</td><td>154.9</td><td>$36,435</td><td>$106,268</td><td class="grade-B">B</td></tr><tr><td>SUDAN × BROWARD</td><td>11</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="pct-bad">100.0%</td><td>100.0</td><td>$0</td><td>$16,465</td><td class="">N/A</td></tr><tr><td>VENEZUELA × SUFFOLK_MA</td><td>10</td><td>2</td><td class="pct-bad">20.0%</td><td>1</td><td class="">10.0%</td><td>169.5</td><td>$139,541</td><td>$223,265</td><td class="grade-F">F</td></tr><tr><td>HAITI × PALM BEACH</td><td>8</td><td>5</td><td class="">62.5%</td><td>5</td><td class="">37.5%</td><td>310.4</td><td>$51,107</td><td>$95,826</td><td class="grade-C">C</td></tr><tr><td>HONDURAS × NASSAU</td><td>8</td><td>5</td><td class="">62.5%</td><td>6</td><td class="">0.0%</td><td>117.2</td><td>$30,888</td><td>$57,916</td><td class="grade-B">B</td></tr><tr><td>NICARAGUA × SUFFOLK_MA</td><td>7</td><td>7</td><td class="">100.0%</td><td>2</td><td class="">28.6%</td><td>104.4</td><td>$17,194</td><td>$0</td><td class="grade-A">A</td></tr><tr><td>NEPAL × BROWARD</td><td>6</td><td>2</td><td class="pct-bad">33.3%</td><td>0</td><td class="pct-bad">100.0%</td><td>357.0</td><td>$88,170</td><td>$117,560</td><td class="grade-F">F</td></tr><tr><td>SUDAN × MIAMI-DADE</td><td>6</td><td>0</td><td class="pct-bad">0.0%</td><td>5</td><td class="">16.7%</td><td>0</td><td>$0</td><td>$0</td><td class="">N/A</td></tr><tr><td>UKRAINE × BROWARD</td><td>5</td><td>1</td><td class="pct-bad">20.0%</td><td>1</td><td class="pct-bad">60.0%</td><td>113.2</td><td>$74,586</td><td>$59,669</td><td class="grade-D">D</td></tr></tbody></table></div></section>
+<section id="cross-crim">
+    <h2>Cross-Analysis: Criminality × TPS Nation</h2>
+    <p>How each TPS nationality breaks down by criminal status.</p>
+<div class="table-wrapper"><table id="tbl-crim-nation"><thead><tr><th>Combination</th><th>Detentions</th><th>Removed</th><th>Removal %</th><th>Convicted</th><th>No Conv %</th><th>Avg Days</th><th>Cost/Removal</th><th>Wasted $</th><th>Grade</th></tr></thead><tbody><tr><td>HAITI × CONVICTED</td><td>1,740</td><td>1,168</td><td class="">67.1%</td><td>1,740</td><td class="">0.0%</td><td>252.7</td><td>$54,066</td><td>$20,759,393</td><td class="grade-C">C</td></tr><tr><td>HAITI × NO_CONVICTION</td><td>4,081</td><td>1,447</td><td class="pct-bad">35.5%</td><td>0</td><td class="pct-bad">100.0%</td><td>89.2</td><td>$41,292</td><td>$38,564,447</td><td class="grade-C">C</td></tr><tr><td>HAITI × PENDING</td><td>523</td><td>212</td><td class="pct-bad">40.5%</td><td>0</td><td class="">0.0%</td><td>168.9</td><td>$63,749</td><td>$8,036,526</td><td class="grade-D">D</td></tr><tr><td>VENEZUELA × CONVICTED</td><td>3,301</td><td>1,045</td><td class="pct-bad">31.7%</td><td>3,301</td><td class="">0.0%</td><td>129.8</td><td>$67,458</td><td>$48,177,601</td><td class="grade-D">D</td></tr><tr><td>VENEZUELA × NO_CONVICTION</td><td>39,988</td><td>7,810</td><td class="pct-bad">19.5%</td><td>0</td><td class="pct-bad">100.0%</td><td>83.6</td><td>$70,419</td><td>$442,559,596</td><td class="grade-D">D</td></tr><tr><td>VENEZUELA × PENDING</td><td>4,305</td><td>825</td><td class="pct-bad">19.2%</td><td>0</td><td class="">0.0%</td><td>112.9</td><td>$96,902</td><td>$64,623,585</td><td class="grade-F">F</td></tr><tr><td>EL SALVADOR × CONVICTED</td><td>15,288</td><td>13,119</td><td class="">85.8%</td><td>15,288</td><td class="">0.0%</td><td>118.7</td><td>$21,855</td><td>$40,678,405</td><td class="grade-B">B</td></tr><tr><td>EL SALVADOR × NO_CONVICTION</td><td>12,633</td><td>8,952</td><td class="">70.9%</td><td>0</td><td class="pct-bad">100.0%</td><td>61.9</td><td>$14,312</td><td>$37,332,028</td><td class="grade-A">A</td></tr><tr><td>EL SALVADOR × PENDING</td><td>4,314</td><td>3,232</td><td class="">74.9%</td><td>0</td><td class="">0.0%</td><td>102.3</td><td>$22,161</td><td>$17,963,961</td><td class="grade-B">B</td></tr><tr><td>HONDURAS × CONVICTED</td><td>29,566</td><td>26,881</td><td class="">90.9%</td><td>29,566</td><td class="">0.0%</td><td>69.3</td><td>$12,469</td><td>$30,439,467</td><td class="grade-A">A</td></tr><tr><td>HONDURAS × NO_CONVICTION</td><td>29,133</td><td>21,798</td><td class="">74.8%</td><td>0</td><td class="pct-bad">100.0%</td><td>47.3</td><td>$10,398</td><td>$57,067,373</td><td class="grade-A">A</td></tr><tr><td>HONDURAS × PENDING</td><td>11,696</td><td>9,569</td><td class="">81.8%</td><td>0</td><td class="">0.0%</td><td>69.1</td><td>$13,894</td><td>$24,178,242</td><td class="grade-A">A</td></tr><tr><td>NICARAGUA × CONVICTED</td><td>4,102</td><td>3,216</td><td class="">78.4%</td><td>4,102</td><td class="">0.0%</td><td>139.5</td><td>$28,886</td><td>$20,065,385</td><td class="grade-B">B</td></tr><tr><td>NICARAGUA × NO_CONVICTION</td><td>15,394</td><td>6,926</td><td class="pct-bad">45.0%</td><td>0</td><td class="pct-bad">100.0%</td><td>83.1</td><td>$30,421</td><td>$115,901,600</td><td class="grade-B">B</td></tr><tr><td>NICARAGUA × PENDING</td><td>4,027</td><td>2,736</td><td class="">67.9%</td><td>0</td><td class="">0.0%</td><td>108.1</td><td>$26,155</td><td>$22,941,196</td><td class="grade-B">B</td></tr><tr><td>NEPAL × CONVICTED</td><td>33</td><td>24</td><td class="">72.7%</td><td>33</td><td class="">0.0%</td><td>168.9</td><td>$37,074</td><td>$242,664</td><td class="grade-B">B</td></tr><tr><td>NEPAL × NO_CONVICTION</td><td>2,004</td><td>675</td><td class="pct-bad">33.7%</td><td>0</td><td class="pct-bad">100.0%</td><td>110.3</td><td>$51,456</td><td>$23,034,065</td><td class="grade-C">C</td></tr><tr><td>NEPAL × PENDING</td><td>41</td><td>11</td><td class="pct-bad">26.8%</td><td>0</td><td class="">0.0%</td><td>116.7</td><td>$54,155</td><td>$435,881</td><td class="grade-C">C</td></tr><tr><td>SUDAN × CONVICTED</td><td>81</td><td>0</td><td class="pct-bad">0.0%</td><td>81</td><td class="">0.0%</td><td>198.4</td><td>$0</td><td>$1,666,258</td><td class="">N/A</td></tr><tr><td>SUDAN × NO_CONVICTION</td><td>1,153</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="pct-bad">100.0%</td><td>74.9</td><td>$0</td><td>$11,993,600</td><td class="">N/A</td></tr><tr><td>SOUTH SUDAN × CONVICTED</td><td>36</td><td>6</td><td class="pct-bad">16.7%</td><td>36</td><td class="">0.0%</td><td>168.4</td><td>$166,351</td><td>$831,757</td><td class="grade-F">F</td></tr><tr><td>SYRIA × CONVICTED</td><td>71</td><td>19</td><td class="pct-bad">26.8%</td><td>71</td><td class="">0.0%</td><td>241.1</td><td>$137,916</td><td>$1,919,170</td><td class="grade-F">F</td></tr><tr><td>SYRIA × NO_CONVICTION</td><td>678</td><td>89</td><td class="pct-bad">13.1%</td><td>0</td><td class="pct-bad">100.0%</td><td>128.7</td><td>$154,327</td><td>$11,932,118</td><td class="grade-F">F</td></tr><tr><td>SYRIA × PENDING</td><td>40</td><td>17</td><td class="pct-bad">42.5%</td><td>0</td><td class="">0.0%</td><td>216.5</td><td>$44,029</td><td>$430,387</td><td class="grade-C">C</td></tr><tr><td>YEMEN × CONVICTED</td><td>51</td><td>43</td><td class="">84.3%</td><td>51</td><td class="">0.0%</td><td>433.3</td><td>$84,611</td><td>$570,709</td><td class="grade-F">F</td></tr><tr><td>YEMEN × NO_CONVICTION</td><td>277</td><td>76</td><td class="pct-bad">27.4%</td><td>0</td><td class="pct-bad">100.0%</td><td>175.3</td><td>$79,762</td><td>$4,398,721</td><td class="grade-D">D</td></tr><tr><td>SOMALIA × CONVICTED</td><td>156</td><td>36</td><td class="pct-bad">23.1%</td><td>156</td><td class="">0.0%</td><td>239.5</td><td>$138,032</td><td>$3,822,413</td><td class="grade-F">F</td></tr><tr><td>SOMALIA × NO_CONVICTION</td><td>431</td><td>100</td><td class="pct-bad">23.2%</td><td>0</td><td class="pct-bad">100.0%</td><td>173.6</td><td>$108,029</td><td>$8,296,389</td><td class="grade-F">F</td></tr><tr><td>SOMALIA × PENDING</td><td>20</td><td>9</td><td class="pct-bad">45.0%</td><td>0</td><td class="">0.0%</td><td>303.9</td><td>$77,825</td><td>$385,232</td><td class="grade-D">D</td></tr><tr><td>UKRAINE × CONVICTED</td><td>75</td><td>3</td><td class="pct-bad">4.0%</td><td>75</td><td class="">0.0%</td><td>172.2</td><td>$623,749</td><td>$1,796,397</td><td class="grade-F">F</td></tr><tr><td>UKRAINE × NO_CONVICTION</td><td>155</td><td>19</td><td class="pct-bad">12.3%</td><td>0</td><td class="pct-bad">100.0%</td><td>94.6</td><td>$103,322</td><td>$1,722,481</td><td class="grade-F">F</td></tr><tr><td>UKRAINE × PENDING</td><td>18</td><td>2</td><td class="pct-bad">11.1%</td><td>0</td><td class="">0.0%</td><td>52.2</td><td>$68,824</td><td>$122,353</td><td class="grade-D">D</td></tr></tbody></table></div></section>
+<section id="cross-release">
+    <h2>Cross-Analysis: Release Outcome × TPS Nation</h2>
+    <p>What happened to each TPS nationality after detention.</p>
+<div class="table-wrapper"><table id="tbl-release-nation"><thead><tr><th>Combination</th><th>Detentions</th><th>Removed</th><th>Removal %</th><th>Convicted</th><th>No Conv %</th><th>Avg Days</th><th>Cost/Removal</th><th>Wasted $</th><th>Grade</th></tr></thead><tbody><tr><td>HAITI × REMOVED</td><td>2,827</td><td>2,827</td><td class="">100.0%</td><td>1,168</td><td class="pct-bad">51.2%</td><td>194.1</td><td>$31,954</td><td>$0</td><td class="grade-B">B</td></tr><tr><td>HAITI × PAROLE</td><td>1,831</td><td>0</td><td class="pct-bad">0.0%</td><td>42</td><td class="pct-bad">93.7%</td><td>70.4</td><td>$0</td><td>$21,229,806</td><td class="">N/A</td></tr><tr><td>HAITI × RECOGNIZANCE</td><td>756</td><td>0</td><td class="pct-bad">0.0%</td><td>39</td><td class="pct-bad">89.3%</td><td>44.8</td><td>$0</td><td>$5,578,177</td><td class="">N/A</td></tr><tr><td>HAITI × BOND</td><td>137</td><td>0</td><td class="pct-bad">0.0%</td><td>28</td><td class="">45.3%</td><td>91.5</td><td>$0</td><td>$2,064,711</td><td class="">N/A</td></tr><tr><td>HAITI × SUPERVISION</td><td>243</td><td>0</td><td class="pct-bad">0.0%</td><td>89</td><td class="">45.3%</td><td>155.7</td><td>$0</td><td>$6,230,027</td><td class="">N/A</td></tr><tr><td>HAITI × OTHER</td><td>154</td><td>0</td><td class="pct-bad">0.0%</td><td>86</td><td class="">17.5%</td><td>254.9</td><td>$0</td><td>$6,463,665</td><td class="">N/A</td></tr><tr><td>VENEZUELA × REMOVED</td><td>9,680</td><td>9,680</td><td class="">100.0%</td><td>1,045</td><td class="pct-bad">80.7%</td><td>116.1</td><td>$19,116</td><td>$0</td><td class="grade-A">A</td></tr><tr><td>VENEZUELA × PAROLE</td><td>21,131</td><td>0</td><td class="pct-bad">0.0%</td><td>408</td><td class="pct-bad">95.1%</td><td>63.7</td><td>$0</td><td>$221,574,938</td><td class="">N/A</td></tr><tr><td>VENEZUELA × RECOGNIZANCE</td><td>4,751</td><td>0</td><td class="pct-bad">0.0%</td><td>417</td><td class="pct-bad">79.2%</td><td>30.0</td><td>$0</td><td>$23,495,226</td><td class="">N/A</td></tr><tr><td>VENEZUELA × BOND</td><td>1,110</td><td>0</td><td class="pct-bad">0.0%</td><td>123</td><td class="pct-bad">50.2%</td><td>91.0</td><td>$0</td><td>$16,631,955</td><td class="">N/A</td></tr><tr><td>VENEZUELA × SUPERVISION</td><td>9,500</td><td>0</td><td class="pct-bad">0.0%</td><td>1,193</td><td class="pct-bad">73.5%</td><td>147.7</td><td>$0</td><td>$230,958,177</td><td class="">N/A</td></tr><tr><td>VENEZUELA × OTHER</td><td>1,124</td><td>0</td><td class="pct-bad">0.0%</td><td>86</td><td class="pct-bad">52.9%</td><td>86.6</td><td>$0</td><td>$16,025,384</td><td class="">N/A</td></tr><tr><td>EL SALVADOR × REMOVED</td><td>25,303</td><td>25,303</td><td class="">100.0%</td><td>13,119</td><td class="">35.4%</td><td>97.5</td><td>$16,049</td><td>$0</td><td class="grade-A">A</td></tr><tr><td>EL SALVADOR × PAROLE</td><td>2,529</td><td>0</td><td class="pct-bad">0.0%</td><td>63</td><td class="pct-bad">95.5%</td><td>48.0</td><td>$0</td><td>$19,985,711</td><td class="">N/A</td></tr><tr><td>EL SALVADOR × RECOGNIZANCE</td><td>1,155</td><td>0</td><td class="pct-bad">0.0%</td><td>156</td><td class="pct-bad">72.1%</td><td>47.3</td><td>$0</td><td>$8,999,440</td><td class="">N/A</td></tr><tr><td>EL SALVADOR × BOND</td><td>969</td><td>0</td><td class="pct-bad">0.0%</td><td>376</td><td class="">17.0%</td><td>82.5</td><td>$0</td><td>$13,161,956</td><td class="">N/A</td></tr><tr><td>EL SALVADOR × SUPERVISION</td><td>462</td><td>0</td><td class="pct-bad">0.0%</td><td>259</td><td class="">26.2%</td><td>238.5</td><td>$0</td><td>$18,138,997</td><td class="">N/A</td></tr><tr><td>EL SALVADOR × OTHER</td><td>867</td><td>0</td><td class="pct-bad">0.0%</td><td>566</td><td class="">6.5%</td><td>90.8</td><td>$0</td><td>$12,965,364</td><td class="">N/A</td></tr><tr><td>HONDURAS × REMOVED</td><td>58,248</td><td>58,248</td><td class="">100.0%</td><td>26,881</td><td class="">37.4%</td><td>61.4</td><td>$10,103</td><td>$0</td><td class="grade-A">A</td></tr><tr><td>HONDURAS × PAROLE</td><td>5,041</td><td>0</td><td class="pct-bad">0.0%</td><td>155</td><td class="pct-bad">94.8%</td><td>48.0</td><td>$0</td><td>$39,868,516</td><td class="">N/A</td></tr><tr><td>HONDURAS × RECOGNIZANCE</td><td>2,506</td><td>0</td><td class="pct-bad">0.0%</td><td>282</td><td class="pct-bad">69.1%</td><td>31.9</td><td>$0</td><td>$13,165,085</td><td class="">N/A</td></tr><tr><td>HONDURAS × BOND</td><td>1,882</td><td>0</td><td class="pct-bad">0.0%</td><td>675</td><td class="">21.9%</td><td>79.3</td><td>$0</td><td>$24,582,080</td><td class="">N/A</td></tr><tr><td>HONDURAS × SUPERVISION</td><td>654</td><td>0</td><td class="pct-bad">0.0%</td><td>218</td><td class="">45.4%</td><td>85.4</td><td>$0</td><td>$9,190,763</td><td class="">N/A</td></tr><tr><td>HONDURAS × OTHER</td><td>1,629</td><td>0</td><td class="pct-bad">0.0%</td><td>1,013</td><td class="">4.1%</td><td>50.8</td><td>$0</td><td>$13,628,245</td><td class="">N/A</td></tr><tr><td>NICARAGUA × REMOVED</td><td>12,878</td><td>12,878</td><td class="">100.0%</td><td>3,216</td><td class="pct-bad">53.8%</td><td>130.5</td><td>$21,479</td><td>$0</td><td class="grade-B">B</td></tr><tr><td>NICARAGUA × PAROLE</td><td>5,821</td><td>0</td><td class="pct-bad">0.0%</td><td>68</td><td class="pct-bad">97.6%</td><td>50.5</td><td>$0</td><td>$48,369,230</td><td class="">N/A</td></tr><tr><td>NICARAGUA × RECOGNIZANCE</td><td>2,567</td><td>0</td><td class="pct-bad">0.0%</td><td>257</td><td class="pct-bad">77.7%</td><td>26.0</td><td>$0</td><td>$10,984,789</td><td class="">N/A</td></tr><tr><td>NICARAGUA × BOND</td><td>1,052</td><td>0</td><td class="pct-bad">0.0%</td><td>164</td><td class="">38.9%</td><td>80.3</td><td>$0</td><td>$13,916,547</td><td class="">N/A</td></tr><tr><td>NICARAGUA × SUPERVISION</td><td>579</td><td>0</td><td class="pct-bad">0.0%</td><td>194</td><td class="">47.3%</td><td>152.9</td><td>$0</td><td>$14,572,184</td><td class="">N/A</td></tr><tr><td>NICARAGUA × OTHER</td><td>413</td><td>0</td><td class="pct-bad">0.0%</td><td>92</td><td class="">15.0%</td><td>101.6</td><td>$0</td><td>$6,912,172</td><td class="">N/A</td></tr><tr><td>NEPAL × REMOVED</td><td>710</td><td>710</td><td class="">100.0%</td><td>24</td><td class="pct-bad">95.1%</td><td>214.2</td><td>$35,271</td><td>$0</td><td class="grade-B">B</td></tr><tr><td>NEPAL × PAROLE</td><td>827</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="pct-bad">98.9%</td><td>54.7</td><td>$0</td><td>$7,450,577</td><td class="">N/A</td></tr><tr><td>NEPAL × RECOGNIZANCE</td><td>337</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="pct-bad">97.9%</td><td>38.5</td><td>$0</td><td>$2,134,523</td><td class="">N/A</td></tr><tr><td>NEPAL × BOND</td><td>67</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="pct-bad">97.0%</td><td>72.2</td><td>$0</td><td>$796,577</td><td class="">N/A</td></tr><tr><td>NEPAL × OTHER</td><td>12</td><td>0</td><td class="pct-bad">0.0%</td><td>3</td><td class="pct-bad">58.3%</td><td>168.5</td><td>$0</td><td>$332,922</td><td class="">N/A</td></tr><tr><td>SUDAN × PAROLE</td><td>694</td><td>0</td><td class="pct-bad">0.0%</td><td>4</td><td class="pct-bad">98.8%</td><td>60.6</td><td>$0</td><td>$6,926,826</td><td class="">N/A</td></tr><tr><td>SUDAN × RECOGNIZANCE</td><td>130</td><td>0</td><td class="pct-bad">0.0%</td><td>2</td><td class="pct-bad">98.5%</td><td>42.8</td><td>$0</td><td>$915,125</td><td class="">N/A</td></tr><tr><td>SUDAN × BOND</td><td>15</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="pct-bad">100.0%</td><td>150.3</td><td>$0</td><td>$371,286</td><td class="">N/A</td></tr><tr><td>SUDAN × SUPERVISION</td><td>163</td><td>0</td><td class="pct-bad">0.0%</td><td>36</td><td class="pct-bad">77.9%</td><td>170.4</td><td>$0</td><td>$4,572,166</td><td class="">N/A</td></tr><tr><td>SOUTH SUDAN × SUPERVISION</td><td>26</td><td>0</td><td class="pct-bad">0.0%</td><td>26</td><td class="">0.0%</td><td>165.5</td><td>$0</td><td>$708,654</td><td class="">N/A</td></tr><tr><td>SYRIA × REMOVED</td><td>125</td><td>125</td><td class="">100.0%</td><td>19</td><td class="pct-bad">71.2%</td><td>303.0</td><td>$49,882</td><td>$0</td><td class="grade-C">C</td></tr><tr><td>SYRIA × PAROLE</td><td>228</td><td>0</td><td class="pct-bad">0.0%</td><td>1</td><td class="pct-bad">99.6%</td><td>71.8</td><td>$0</td><td>$2,695,156</td><td class="">N/A</td></tr><tr><td>SYRIA × RECOGNIZANCE</td><td>126</td><td>0</td><td class="pct-bad">0.0%</td><td>3</td><td class="pct-bad">94.4%</td><td>53.4</td><td>$0</td><td>$1,107,601</td><td class="">N/A</td></tr><tr><td>SYRIA × BOND</td><td>117</td><td>0</td><td class="pct-bad">0.0%</td><td>1</td><td class="pct-bad">99.1%</td><td>123.1</td><td>$0</td><td>$2,371,783</td><td class="">N/A</td></tr><tr><td>SYRIA × SUPERVISION</td><td>122</td><td>0</td><td class="pct-bad">0.0%</td><td>36</td><td class="pct-bad">70.5%</td><td>201.0</td><td>$0</td><td>$4,038,041</td><td class="">N/A</td></tr><tr><td>YEMEN × REMOVED</td><td>119</td><td>119</td><td class="">100.0%</td><td>43</td><td class="pct-bad">63.9%</td><td>363.7</td><td>$59,891</td><td>$0</td><td class="grade-C">C</td></tr><tr><td>YEMEN × PAROLE</td><td>75</td><td>0</td><td class="pct-bad">0.0%</td><td>1</td><td class="pct-bad">97.3%</td><td>80.5</td><td>$0</td><td>$993,498</td><td class="">N/A</td></tr><tr><td>YEMEN × RECOGNIZANCE</td><td>16</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="pct-bad">100.0%</td><td>63.9</td><td>$0</td><td>$168,272</td><td class="">N/A</td></tr><tr><td>YEMEN × BOND</td><td>35</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="pct-bad">100.0%</td><td>98.3</td><td>$0</td><td>$566,231</td><td class="">N/A</td></tr><tr><td>YEMEN × SUPERVISION</td><td>11</td><td>0</td><td class="pct-bad">0.0%</td><td>7</td><td class="">36.4%</td><td>420.4</td><td>$0</td><td>$761,342</td><td class="">N/A</td></tr><tr><td>SOMALIA × REMOVED</td><td>145</td><td>145</td><td class="">100.0%</td><td>36</td><td class="pct-bad">69.0%</td><td>342.5</td><td>$56,399</td><td>$0</td><td class="grade-C">C</td></tr><tr><td>SOMALIA × PAROLE</td><td>149</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="pct-bad">100.0%</td><td>65.7</td><td>$0</td><td>$1,612,911</td><td class="">N/A</td></tr><tr><td>SOMALIA × RECOGNIZANCE</td><td>47</td><td>0</td><td class="pct-bad">0.0%</td><td>4</td><td class="pct-bad">91.5%</td><td>46.9</td><td>$0</td><td>$362,559</td><td class="">N/A</td></tr><tr><td>SOMALIA × BOND</td><td>31</td><td>0</td><td class="pct-bad">0.0%</td><td>2</td><td class="pct-bad">93.5%</td><td>149.4</td><td>$0</td><td>$762,494</td><td class="">N/A</td></tr><tr><td>SOMALIA × SUPERVISION</td><td>97</td><td>0</td><td class="pct-bad">0.0%</td><td>64</td><td class="">33.0%</td><td>200.0</td><td>$0</td><td>$3,194,045</td><td class="">N/A</td></tr><tr><td>SOMALIA × OTHER</td><td>20</td><td>0</td><td class="pct-bad">0.0%</td><td>10</td><td class="">30.0%</td><td>212.8</td><td>$0</td><td>$700,750</td><td class="">N/A</td></tr><tr><td>UKRAINE × REMOVED</td><td>24</td><td>24</td><td class="">100.0%</td><td>3</td><td class="pct-bad">79.2%</td><td>137.4</td><td>$22,626</td><td>$0</td><td class="grade-B">B</td></tr><tr><td>UKRAINE × PAROLE</td><td>56</td><td>0</td><td class="pct-bad">0.0%</td><td>6</td><td class="pct-bad">89.3%</td><td>77.0</td><td>$0</td><td>$709,971</td><td class="">N/A</td></tr><tr><td>UKRAINE × BOND</td><td>23</td><td>0</td><td class="pct-bad">0.0%</td><td>6</td><td class="">30.4%</td><td>150.4</td><td>$0</td><td>$569,524</td><td class="">N/A</td></tr><tr><td>UKRAINE × SUPERVISION</td><td>56</td><td>0</td><td class="pct-bad">0.0%</td><td>39</td><td class="">26.8%</td><td>164.5</td><td>$0</td><td>$1,516,920</td><td class="">N/A</td></tr><tr><td>UKRAINE × OTHER</td><td>30</td><td>0</td><td class="pct-bad">0.0%</td><td>6</td><td class="pct-bad">80.0%</td><td>61.1</td><td>$0</td><td>$301,639</td><td class="">N/A</td></tr></tbody></table></div></section>
+<section id="cross-crim-release">
+    <h2>Cross-Analysis: Criminality × Release (TPS Only)</h2>
+    <p>The full matrix: criminal status vs outcome for all TPS nationals.</p>
+<div class="table-wrapper"><table id="tbl-crim-release"><thead><tr><th>Combination</th><th>Detentions</th><th>Removed</th><th>Removal %</th><th>Convicted</th><th>No Conv %</th><th>Avg Days</th><th>Cost/Removal</th><th>Wasted $</th><th>Grade</th></tr></thead><tbody><tr><td>CONVICTED × REMOVED</td><td>45,560</td><td>45,560</td><td class="">100.0%</td><td>45,560</td><td class="">0.0%</td><td>97.2</td><td>$16,005</td><td>$0</td><td class="grade-A">A</td></tr><tr><td>CONVICTED × PAROLE</td><td>752</td><td>0</td><td class="pct-bad">0.0%</td><td>752</td><td class="">0.0%</td><td>78.1</td><td>$0</td><td>$9,664,461</td><td class="">N/A</td></tr><tr><td>CONVICTED × RECOGNIZANCE</td><td>1,166</td><td>0</td><td class="pct-bad">0.0%</td><td>1,166</td><td class="">0.0%</td><td>28.5</td><td>$0</td><td>$5,474,119</td><td class="">N/A</td></tr><tr><td>CONVICTED × BOND</td><td>1,375</td><td>0</td><td class="pct-bad">0.0%</td><td>1,375</td><td class="">0.0%</td><td>92.4</td><td>$0</td><td>$20,909,397</td><td class="">N/A</td></tr><tr><td>CONVICTED × SUPERVISION</td><td>2,162</td><td>0</td><td class="pct-bad">0.0%</td><td>2,162</td><td class="">0.0%</td><td>173.6</td><td>$0</td><td>$61,785,077</td><td class="">N/A</td></tr><tr><td>CONVICTED × OTHER</td><td>1,864</td><td>0</td><td class="pct-bad">0.0%</td><td>1,864</td><td class="">0.0%</td><td>76.1</td><td>$0</td><td>$23,352,474</td><td class="">N/A</td></tr><tr><td>NO_CONVICTION × REMOVED</td><td>47,892</td><td>47,892</td><td class="">100.0%</td><td>0</td><td class="pct-bad">100.0%</td><td>75.9</td><td>$12,494</td><td>$0</td><td class="grade-A">A</td></tr><tr><td>NO_CONVICTION × PAROLE</td><td>36,704</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="pct-bad">100.0%</td><td>57.9</td><td>$0</td><td>$349,674,779</td><td class="">N/A</td></tr><tr><td>NO_CONVICTION × RECOGNIZANCE</td><td>9,636</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="pct-bad">100.0%</td><td>36.0</td><td>$0</td><td>$57,105,230</td><td class="">N/A</td></tr><tr><td>NO_CONVICTION × BOND</td><td>1,873</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="pct-bad">100.0%</td><td>96.7</td><td>$0</td><td>$29,820,091</td><td class="">N/A</td></tr><tr><td>NO_CONVICTION × SUPERVISION</td><td>8,050</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="pct-bad">100.0%</td><td>149.4</td><td>$0</td><td>$198,078,560</td><td class="">N/A</td></tr><tr><td>NO_CONVICTION × OTHER</td><td>847</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="pct-bad">100.0%</td><td>79.1</td><td>$0</td><td>$11,027,434</td><td class="">N/A</td></tr><tr><td>PENDING × REMOVED</td><td>16,613</td><td>16,613</td><td class="">100.0%</td><td>0</td><td class="">0.0%</td><td>97.4</td><td>$16,038</td><td>$0</td><td class="grade-A">A</td></tr><tr><td>PENDING × PAROLE</td><td>932</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="">0.0%</td><td>78.9</td><td>$0</td><td>$12,105,562</td><td class="">N/A</td></tr><tr><td>PENDING × RECOGNIZANCE</td><td>1,598</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="">0.0%</td><td>16.7</td><td>$0</td><td>$4,391,874</td><td class="">N/A</td></tr><tr><td>PENDING × BOND</td><td>2,190</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="">0.0%</td><td>69.5</td><td>$0</td><td>$25,065,657</td><td class="">N/A</td></tr><tr><td>PENDING × SUPERVISION</td><td>1,707</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="">0.0%</td><td>121.8</td><td>$0</td><td>$34,227,607</td><td class="">N/A</td></tr><tr><td>PENDING × OTHER</td><td>1,543</td><td>0</td><td class="pct-bad">0.0%</td><td>0</td><td class="">0.0%</td><td>90.8</td><td>$0</td><td>$23,079,978</td><td class="">N/A</td></tr></tbody></table></div>
+    <div class="narrative">
+        <p>
+            This is the core question: What happens to each criminal category?
+            If "criminals" were the target, we'd expect high removal rates for CONVICTED
+            and low removal for NO_CONVICTION. The data shows the pattern is far less clean...
+            demonstrating that criminal status is a weak predictor of actual removal.
+        </p>
+    </div>
+</section>
+<section id="time-series">
+    <h2>Time Series: Major TPS Nations by Quarter</h2>
+    <p>Tracking patterns over time for Haiti, Venezuela, El Salvador, Honduras.</p>
+<div class="table-wrapper"><table id="tbl-time"><thead><tr><th>Nation - Quarter</th><th>Nation</th><th>Quarter</th><th>Detentions</th><th>Removal %</th><th>No Conv %</th><th>Avg Days</th><th>Cost/Removal</th></tr></thead><tbody><tr><td>HAITI - 2022Q3</td><td>HAITI</td><td>2022Q3</td><td>36</td><td class="">77.8%</td><td class="">2.8%</td><td>756.2</td><td>$160,075</td></tr><tr><td>HAITI - 2022Q4</td><td>HAITI</td><td>2022Q4</td><td>70</td><td class="">62.9%</td><td class="">1.4%</td><td>466.2</td><td>$83,747</td></tr><tr><td>HAITI - 2023Q1</td><td>HAITI</td><td>2023Q1</td><td>127</td><td class="">61.4%</td><td class="">12.6%</td><td>445.1</td><td>$116,496</td></tr><tr><td>HAITI - 2023Q2</td><td>HAITI</td><td>2023Q2</td><td>267</td><td class="">70.0%</td><td class="">23.6%</td><td>286.3</td><td>$62,258</td></tr><tr><td>HAITI - 2023Q3</td><td>HAITI</td><td>2023Q3</td><td>679</td><td class="">59.6%</td><td class="pct-bad">56.6%</td><td>175.7</td><td>$48,421</td></tr><tr><td>HAITI - 2023Q4</td><td>HAITI</td><td>2023Q4</td><td>1,582</td><td class="pct-bad">45.2%</td><td class="pct-bad">77.3%</td><td>95.6</td><td>$33,958</td></tr><tr><td>HAITI - 2024Q1</td><td>HAITI</td><td>2024Q1</td><td>1,733</td><td class="pct-bad">21.6%</td><td class="pct-bad">75.4%</td><td>88.3</td><td>$64,806</td></tr><tr><td>HAITI - 2024Q2</td><td>HAITI</td><td>2024Q2</td><td>1,114</td><td class="">50.4%</td><td class="pct-bad">68.9%</td><td>116.2</td><td>$36,194</td></tr><tr><td>HAITI - 2024Q3</td><td>HAITI</td><td>2024Q3</td><td>698</td><td class="">59.0%</td><td class="">45.3%</td><td>140.9</td><td>$36,103</td></tr><tr><td>VENEZUELA - 2022Q4</td><td>VENEZUELA</td><td>2022Q4</td><td>21</td><td class="pct-bad">33.3%</td><td class="">47.6%</td><td>358.7</td><td>$126,545</td></tr><tr><td>VENEZUELA - 2023Q1</td><td>VENEZUELA</td><td>2023Q1</td><td>85</td><td class="pct-bad">44.7%</td><td class="">25.9%</td><td>287.1</td><td>$105,740</td></tr><tr><td>VENEZUELA - 2023Q2</td><td>VENEZUELA</td><td>2023Q2</td><td>1,398</td><td class="pct-bad">26.5%</td><td class="pct-bad">83.3%</td><td>152.2</td><td>$94,666</td></tr><tr><td>VENEZUELA - 2023Q3</td><td>VENEZUELA</td><td>2023Q3</td><td>12,997</td><td class="pct-bad">26.2%</td><td class="pct-bad">89.2%</td><td>70.7</td><td>$44,394</td></tr><tr><td>VENEZUELA - 2023Q4</td><td>VENEZUELA</td><td>2023Q4</td><td>19,640</td><td class="pct-bad">17.3%</td><td class="pct-bad">93.1%</td><td>91.1</td><td>$86,615</td></tr><tr><td>VENEZUELA - 2024Q1</td><td>VENEZUELA</td><td>2024Q1</td><td>5,967</td><td class="pct-bad">6.9%</td><td class="pct-bad">81.9%</td><td>82.3</td><td>$197,158</td></tr><tr><td>VENEZUELA - 2024Q2</td><td>VENEZUELA</td><td>2024Q2</td><td>4,251</td><td class="pct-bad">15.0%</td><td class="pct-bad">57.0%</td><td>97.5</td><td>$107,345</td></tr><tr><td>VENEZUELA - 2024Q3</td><td>VENEZUELA</td><td>2024Q3</td><td>3,233</td><td class="pct-bad">43.6%</td><td class="">49.6%</td><td>123.4</td><td>$46,316</td></tr><tr><td>EL SALVADOR - 2021Q3</td><td>EL SALVADOR</td><td>2021Q3</td><td>20</td><td class="">85.0%</td><td class="">0.0%</td><td>1099.7</td><td>$191,720</td></tr><tr><td>EL SALVADOR - 2021Q4</td><td>EL SALVADOR</td><td>2021Q4</td><td>27</td><td class="">77.8%</td><td class="">0.0%</td><td>1025.6</td><td>$209,074</td></tr><tr><td>EL SALVADOR - 2022Q1</td><td>EL SALVADOR</td><td>2022Q1</td><td>25</td><td class="">60.0%</td><td class="">16.0%</td><td>993.8</td><td>$174,540</td></tr><tr><td>EL SALVADOR - 2022Q2</td><td>EL SALVADOR</td><td>2022Q2</td><td>102</td><td class="">81.4%</td><td class="">22.5%</td><td>802.5</td><td>$146,465</td></tr><tr><td>EL SALVADOR - 2022Q3</td><td>EL SALVADOR</td><td>2022Q3</td><td>192</td><td class="">63.0%</td><td class="">39.6%</td><td>621.5</td><td>$129,393</td></tr><tr><td>EL SALVADOR - 2022Q4</td><td>EL SALVADOR</td><td>2022Q4</td><td>269</td><td class="">80.7%</td><td class="">22.7%</td><td>566.0</td><td>$107,366</td></tr><tr><td>EL SALVADOR - 2023Q1</td><td>EL SALVADOR</td><td>2023Q1</td><td>318</td><td class="">77.4%</td><td class="">15.4%</td><td>370.2</td><td>$73,342</td></tr><tr><td>EL SALVADOR - 2023Q2</td><td>EL SALVADOR</td><td>2023Q2</td><td>742</td><td class="">79.0%</td><td class="">18.1%</td><td>263.9</td><td>$52,877</td></tr><tr><td>EL SALVADOR - 2023Q3</td><td>EL SALVADOR</td><td>2023Q3</td><td>3,863</td><td class="">71.0%</td><td class="">44.4%</td><td>99.8</td><td>$22,847</td></tr><tr><td>EL SALVADOR - 2023Q4</td><td>EL SALVADOR</td><td>2023Q4</td><td>6,232</td><td class="">78.9%</td><td class="">38.2%</td><td>78.4</td><td>$16,079</td></tr><tr><td>EL SALVADOR - 2024Q1</td><td>EL SALVADOR</td><td>2024Q1</td><td>5,914</td><td class="">78.6%</td><td class="">34.7%</td><td>73.1</td><td>$15,056</td></tr><tr><td>EL SALVADOR - 2024Q2</td><td>EL SALVADOR</td><td>2024Q2</td><td>6,947</td><td class="">79.0%</td><td class="">40.8%</td><td>72.5</td><td>$14,674</td></tr><tr><td>EL SALVADOR - 2024Q3</td><td>EL SALVADOR</td><td>2024Q3</td><td>7,538</td><td class="">81.7%</td><td class="">43.7%</td><td>60.5</td><td>$11,960</td></tr><tr><td>HONDURAS - 2022Q3</td><td>HONDURAS</td><td>2022Q3</td><td>44</td><td class="">93.2%</td><td class="">0.0%</td><td>575.2</td><td>$97,015</td></tr><tr><td>HONDURAS - 2022Q4</td><td>HONDURAS</td><td>2022Q4</td><td>108</td><td class="">80.6%</td><td class="">4.6%</td><td>497.4</td><td>$89,433</td></tr><tr><td>HONDURAS - 2023Q1</td><td>HONDURAS</td><td>2023Q1</td><td>233</td><td class="">87.1%</td><td class="">6.0%</td><td>289.6</td><td>$54,021</td></tr><tr><td>HONDURAS - 2023Q2</td><td>HONDURAS</td><td>2023Q2</td><td>1,188</td><td class="">88.0%</td><td class="">28.6%</td><td>179.3</td><td>$33,331</td></tr><tr><td>HONDURAS - 2023Q3</td><td>HONDURAS</td><td>2023Q3</td><td>8,657</td><td class="">78.1%</td><td class="">47.0%</td><td>70.5</td><td>$14,837</td></tr><tr><td>HONDURAS - 2023Q4</td><td>HONDURAS</td><td>2023Q4</td><td>14,866</td><td class="">78.1%</td><td class="">43.4%</td><td>61.9</td><td>$13,037</td></tr><tr><td>HONDURAS - 2024Q1</td><td>HONDURAS</td><td>2024Q1</td><td>12,882</td><td class="">79.9%</td><td class="">39.5%</td><td>57.5</td><td>$11,818</td></tr><tr><td>HONDURAS - 2024Q2</td><td>HONDURAS</td><td>2024Q2</td><td>17,465</td><td class="">85.9%</td><td class="">44.5%</td><td>50.4</td><td>$9,635</td></tr><tr><td>HONDURAS - 2024Q3</td><td>HONDURAS</td><td>2024Q3</td><td>14,924</td><td class="">88.4%</td><td class="">36.1%</td><td>47.3</td><td>$8,765</td></tr></tbody></table></div></section>
+<section id="comparison">
+    <h2>TPS vs Non-TPS: Side by Side</h2>
+    <p>Direct comparison by criminality status.</p>
+<div class="table-wrapper"><table id="tbl-comparison"><thead><tr><th>Combination</th><th>Detentions</th><th>Removed</th><th>Removal %</th><th>Convicted</th><th>No Conv %</th><th>Avg Days</th><th>Cost/Removal</th><th>Wasted $</th><th>Grade</th></tr></thead><tbody><tr><td>TPS × CONVICTED</td><td>54,500</td><td>45,560</td><td class="">83.6%</td><td>54,500</td><td class="">0.0%</td><td>98.5</td><td>$18,988</td><td>$141,907,917</td><td class="grade-A">A</td></tr><tr><td>Non-TPS × CONVICTED</td><td>155,115</td><td>131,335</td><td class="">84.7%</td><td>155,115</td><td class="">0.0%</td><td>71.7</td><td>$13,773</td><td>$277,320,109</td><td class="grade-A">A</td></tr><tr><td>TPS × NO_CONVICTION</td><td>105,929</td><td>47,892</td><td class="pct-bad">45.2%</td><td>0</td><td class="pct-bad">100.0%</td><td>72.3</td><td>$26,195</td><td>$687,329,091</td><td class="grade-B">B</td></tr><tr><td>Non-TPS × NO_CONVICTION</td><td>300,187</td><td>166,398</td><td class="">55.4%</td><td>0</td><td class="pct-bad">100.0%</td><td>75.3</td><td>$22,144</td><td>$1,642,232,509</td><td class="grade-B">B</td></tr><tr><td>TPS × PENDING</td><td>24,993</td><td>16,613</td><td class="">66.5%</td><td>0</td><td class="">0.0%</td><td>91.0</td><td>$22,383</td><td>$124,676,493</td><td class="grade-B">B</td></tr><tr><td>Non-TPS × PENDING</td><td>52,716</td><td>38,191</td><td class="">72.4%</td><td>0</td><td class="">0.0%</td><td>71.8</td><td>$16,222</td><td>$170,702,631</td><td class="grade-A">A</td></tr></tbody></table></div></section>
+<section id="facilities">
+    <h2>Top Facilities: TPS Nationals</h2>
+    <p>The 30 facilities with most TPS national detentions.</p>
+<div class="table-wrapper"><table id="tbl-facilities"><thead><tr><th>Facility</th><th>TPS Detentions</th><th>Removed</th><th>Removal %</th><th>No Conv %</th><th>Avg Days</th><th>Cost/Removal</th><th>Grade</th></tr></thead><tbody><tr><td>PORT ISABEL SPC</td><td>13,114</td><td>6,453</td><td class="pct-bad">49.2%</td><td class="pct-bad">88.0%</td><td>54.3</td><td>$18,144</td><td class="grade-A">A</td></tr><tr><td>ALEXANDRIA STAGING FACILITY</td><td>12,288</td><td>11,865</td><td class="">96.6%</td><td class="">30.0%</td><td>97.2</td><td>$16,512</td><td class="grade-A">A</td></tr><tr><td>SOUTH TEXAS ICE PROCESSING CENTER</td><td>10,033</td><td>7,032</td><td class="">70.1%</td><td class="pct-bad">59.9%</td><td>70.1</td><td>$16,419</td><td class="grade-A">A</td></tr><tr><td>SOUTH TEXAS FAM RESIDENTIAL CENTER</td><td>6,850</td><td>1,214</td><td class="pct-bad">17.7%</td><td class="pct-bad">98.6%</td><td>64.2</td><td>$59,687</td><td class="grade-C">C</td></tr><tr><td>PINE PRAIRIE ICE PROCESSING CENTER</td><td>6,166</td><td>5,814</td><td class="">94.3%</td><td class="">38.4%</td><td>107.6</td><td>$18,675</td><td class="grade-A">A</td></tr><tr><td>KARNES CO IMMIGRATION PROCESS CTR</td><td>5,993</td><td>2,259</td><td class="pct-bad">37.7%</td><td class="pct-bad">93.7%</td><td>67.6</td><td>$29,539</td><td class="grade-B">B</td></tr><tr><td>EL VALLE DETENTION FACILITY</td><td>4,526</td><td>2,036</td><td class="pct-bad">45.0%</td><td class="pct-bad">90.4%</td><td>49.0</td><td>$17,914</td><td class="grade-A">A</td></tr><tr><td>WINN CORRECTIONAL CENTER</td><td>4,188</td><td>2,821</td><td class="">67.4%</td><td class="pct-bad">66.0%</td><td>87.7</td><td>$21,276</td><td class="grade-B">B</td></tr><tr><td>MONTGOMERY PROCESSING CTR</td><td>3,999</td><td>2,738</td><td class="">68.5%</td><td class="">19.8%</td><td>83.2</td><td>$19,958</td><td class="grade-A">A</td></tr><tr><td>JACKSON PARISH CORRECTIONAL CENTER</td><td>3,694</td><td>2,231</td><td class="">60.4%</td><td class="pct-bad">82.0%</td><td>87.0</td><td>$23,616</td><td class="grade-B">B</td></tr><tr><td>JOE CORLEY PROCESSING CTR</td><td>3,625</td><td>2,238</td><td class="">61.7%</td><td class="pct-bad">87.6%</td><td>92.4</td><td>$24,529</td><td class="grade-B">B</td></tr><tr><td>EL PASO SPC</td><td>3,461</td><td>1,741</td><td class="">50.3%</td><td class="">48.2%</td><td>107.5</td><td>$35,087</td><td class="grade-B">B</td></tr><tr><td>IAH SECURE ADULT DET. FACILITY</td><td>3,285</td><td>1,138</td><td class="pct-bad">34.6%</td><td class="pct-bad">95.0%</td><td>60.0</td><td>$28,473</td><td class="grade-B">B</td></tr><tr><td>CENTRAL LOUISIANA ICE PROC CTR</td><td>3,227</td><td>2,660</td><td class="">82.4%</td><td class="">22.8%</td><td>94.1</td><td>$18,734</td><td class="grade-A">A</td></tr><tr><td>HOUSTON CONTRACT DET.FAC.</td><td>3,202</td><td>782</td><td class="pct-bad">24.4%</td><td class="pct-bad">95.2%</td><td>64.8</td><td>$43,576</td><td class="grade-C">C</td></tr><tr><td>OTERO CO PROCESSING CENTER</td><td>3,195</td><td>986</td><td class="pct-bad">30.9%</td><td class="pct-bad">79.0%</td><td>91.5</td><td>$48,724</td><td class="grade-C">C</td></tr><tr><td>ADAMS COUNTY CORRECTIONAL CENTER</td><td>3,153</td><td>1,101</td><td class="pct-bad">34.9%</td><td class="pct-bad">96.0%</td><td>83.8</td><td>$38,669</td><td class="grade-B">B</td></tr><tr><td>MONTGOMERY HOLD RM</td><td>3,027</td><td>2,079</td><td class="">68.7%</td><td class="">16.8%</td><td>68.4</td><td>$16,356</td><td class="grade-A">A</td></tr><tr><td>FLORENCE STAGING FACILITY</td><td>2,888</td><td>1,681</td><td class="">58.2%</td><td class="pct-bad">51.9%</td><td>107.2</td><td>$29,497</td><td class="grade-B">B</td></tr><tr><td>STEWART DETENTION CENTER</td><td>2,833</td><td>1,552</td><td class="">54.8%</td><td class="">48.1%</td><td>110.4</td><td>$32,852</td><td class="grade-B">B</td></tr><tr><td>PRAIRIELAND DETENTION CENTER</td><td>2,817</td><td>2,061</td><td class="">73.2%</td><td class="">30.8%</td><td>86.0</td><td>$19,264</td><td class="grade-A">A</td></tr><tr><td>MCALLEN HOLD ROOM</td><td>2,749</td><td>2,153</td><td class="">78.3%</td><td class="pct-bad">72.4%</td><td>1.5</td><td>$311</td><td class="grade-A">A</td></tr><tr><td>AZ REM OP COORD CENTER (AROCC)</td><td>2,688</td><td>2,620</td><td class="">97.5%</td><td class="">40.1%</td><td>88.8</td><td>$14,878</td><td class="grade-A">A</td></tr><tr><td>OTAY MESA DETENTION CENTER</td><td>2,523</td><td>1,105</td><td class="pct-bad">43.8%</td><td class="pct-bad">85.2%</td><td>86.9</td><td>$32,065</td><td class="grade-B">B</td></tr><tr><td>FLORENCE SPC</td><td>2,346</td><td>1,343</td><td class="">57.2%</td><td class="pct-bad">57.4%</td><td>108.6</td><td>$30,382</td><td class="grade-B">B</td></tr><tr><td>SOUTH LOUISIANA ICE PROC CTR</td><td>2,325</td><td>1,708</td><td class="">73.5%</td><td class="pct-bad">77.5%</td><td>92.5</td><td>$20,684</td><td class="grade-B">B</td></tr><tr><td>DENVER CONTRACT DETENTION FACILITY</td><td>2,249</td><td>505</td><td class="pct-bad">22.5%</td><td class="pct-bad">76.4%</td><td>113.7</td><td>$82,095</td><td class="grade-F">F</td></tr><tr><td>RICHWOOD COR CENTER</td><td>2,200</td><td>847</td><td class="pct-bad">38.5%</td><td class="pct-bad">97.2%</td><td>65.5</td><td>$27,950</td><td class="grade-B">B</td></tr><tr><td>T DON HUTTO DETENTION CENTER</td><td>2,030</td><td>1,561</td><td class="">76.9%</td><td class="">33.4%</td><td>80.1</td><td>$17,067</td><td class="grade-A">A</td></tr><tr><td>RIO GRANDE DETENTION CENTER</td><td>2,008</td><td>1,109</td><td class="">55.2%</td><td class="pct-bad">87.1%</td><td>62.7</td><td>$18,657</td><td class="grade-A">A</td></tr></tbody></table></div></section>
+<footer class="footnote">
+    <h3>Data Sources & Methodology</h3>
+    <p><strong>Primary Source:</strong> ICE Detentions_LESA-STU_FINAL Release.xlsx via Deportation Data Project (UCLA)</p>
+    <p><strong>Records:</strong> 693,440 total detentions | 185,422 TPS nationals</p>
+    <p><strong>TPS Deadlines:</strong> Per Federal Register notices as of January 2026</p>
+    <p><strong>Cost Calculation:</strong> detention_days × $164.65 (ICE average per diem)</p>
+    <p><strong>Criminal Status:</strong> From "Book In Criminality" field. "3 Other Immigration Violator" = No Conviction</p>
+    <p><strong>Release Outcome:</strong> From "Stay Release Reason" field. "Removed" = Deported</p>
+    <p><strong>17 Target Counties:</strong> Mapped from facility names to counties with highest TPS populations</p>
+
+    <h3>Grading Scale (Cost per Removal)</h3>
+    <p>A = &lt;$20K | B = $20-40K | C = $40-60K | D = $60-80K | F = &gt;$80K</p>
+
+    <p style="margin-top: 25px;"><strong>BARSS Research</strong> | February 02, 2026</p>
+</footer>
+
+</body>
+</html>
